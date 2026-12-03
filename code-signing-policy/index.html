@@ -81,7 +81,7 @@
     <!-- ===================================================== Español -->
     <article data-l="es">
       <h1>Code signing policy</h1>
-      <p class="updated">La política de firma de código de Havi Hub. Última actualización: 18 de noviembre de 2026.</p>
+      <p class="updated">La política de firma de código de Havi Hub. Última actualización: 3 de diciembre de 2026.</p>
 
       <div class="status">
         <p><strong>Estado actual:</strong> los archivos de Windows de Havi Hub todavía no tienen firma digital. El proyecto va a postular al programa gratuito de firma de código de SignPath Foundation para proyectos de código abierto. Cuando lo aprueben, esta página dirá desde qué versión vienen firmados.</p>
@@ -95,7 +95,8 @@
       <ul>
         <li>el instalador, <code>HaviHub-&lt;versión&gt;-Setup.exe</code>;</li>
         <li>la versión portable, <code>HaviHub-&lt;versión&gt;-portable.exe</code>;</li>
-        <li>los ejecutables que van dentro de la carpeta comprimida, <code>HaviHub-&lt;versión&gt;-win-x64.zip</code>.</li>
+        <li>los ejecutables que van dentro de la carpeta comprimida, <code>HaviHub-&lt;versión&gt;-win-x64.zip</code>;</li>
+        <li>los dos programas auxiliares que van dentro de los tres, compilados desde su código en C (<a href="https://github.com/havihub/HaviHub/tree/main/build/helper">build/helper</a>): <code>havihub-windows.exe</code>, que le pone el nombre y el ícono de Havi Hub a las ventanas del motor, y <code>havihub-sandbox.exe</code>, que abre el juego aislado cuando el aislamiento está activado.</li>
       </ul>
       <p>No se firman programas de terceros. Prism Launcher, el motor de juego que Havi Hub descarga la primera vez que se abre, viene de las versiones oficiales que publica el proyecto Prism Launcher en GitHub.</p>
 
@@ -145,7 +146,7 @@ sudo rmdir /opt/havihub</code></pre>
     <!-- ===================================================== English -->
     <article data-l="en">
       <h1>Code signing policy</h1>
-      <p class="updated">Last updated: November 18, 2026.</p>
+      <p class="updated">Last updated: December 3, 2026.</p>
 
       <div class="status">
         <p><strong>Current status:</strong> Havi Hub's Windows files are not code-signed yet. The project is going to apply to the SignPath Foundation's free code signing program for open-source projects. Once it is approved, this page will say from which version on the files are signed.</p>
@@ -159,7 +160,8 @@ sudo rmdir /opt/havihub</code></pre>
       <ul>
         <li>the installer, <code>HaviHub-&lt;version&gt;-Setup.exe</code>;</li>
         <li>the portable version, <code>HaviHub-&lt;version&gt;-portable.exe</code>;</li>
-        <li>the executables inside the compressed folder, <code>HaviHub-&lt;version&gt;-win-x64.zip</code>.</li>
+        <li>the executables inside the compressed folder, <code>HaviHub-&lt;version&gt;-win-x64.zip</code>;</li>
+        <li>the two helper programs inside all three, built from their C source code (<a href="https://github.com/havihub/HaviHub/tree/main/build/helper">build/helper</a>): <code>havihub-windows.exe</code>, which gives the engine's windows Havi Hub's name and icon, and <code>havihub-sandbox.exe</code>, which starts the game walled off when the game sandbox is on.</li>
       </ul>
       <p>No third-party programs are signed. Prism Launcher, the game engine that Havi Hub downloads the first time it opens, comes from the official releases that the Prism Launcher project publishes on GitHub.</p>
 

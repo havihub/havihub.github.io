@@ -81,7 +81,7 @@
     <!-- ===================================================== Español -->
     <article data-l="es">
       <h1>Privacidad</h1>
-      <p class="updated">Última actualización: 18 de noviembre de 2026.</p>
+      <p class="updated">Última actualización: 3 de diciembre de 2026.</p>
       <p class="lead">Esta página explica qué datos usan el sitio havihub.github.io y la aplicación Havi Hub, y con qué servicios se conectan. Havi Hub es un proyecto personal y de código abierto que hago yo, Havikun.</p>
 
       <h2>En resumen</h2>
@@ -110,6 +110,15 @@
         <li>Tus ajustes de Havi Hub.</li>
       </ul>
       <p>Todo queda en la carpeta de datos de Havi Hub: <code>%APPDATA%\havihub</code> en Windows y <code>~/.config/havihub</code> en Linux. Puedes abrirla desde Ajustes → Minecraft → Carpeta de datos de Havi Hub.</p>
+
+      <h3>El aislamiento del juego</h3>
+      <p>Si lo activas en Ajustes → Privacidad, el juego y sus mods se abren aislados del resto de tu computador. Viene desactivado. El aislamiento no envía nada a ningún lado ni cambia los servicios a los que se conecta el juego: solo limita lo que el juego puede ver en tu computador.</p>
+      <ul>
+        <li>El juego puede leer y escribir en la carpeta de juego de su perfil, y leer el resto de su perfil, las bibliotecas y los recursos que comparten los perfiles, Java y, si lo permites, la carpeta Descargas y las carpetas que agregues. Si desactivas la conexión a internet, tampoco puede conectarse a nada.</li>
+        <li>No ve tus cuentas guardadas, los ajustes de Havi Hub, los demás perfiles ni el resto de tus archivos. Como en cualquier launcher, sí recibe la sesión de la cuenta con la que juegas, porque la necesita para entrar a los servidores.</li>
+        <li>La lista de lo que el juego puede usar (y en Windows, la de los AppContainers creados) se guarda en la carpeta <code>sandbox</code>, dentro de la carpeta de datos de Havi Hub.</li>
+        <li>En Linux, el aislamiento lo hace bubblewrap, que debe estar instalado en el sistema. En Windows, Havi Hub crea un AppContainer para cada perfil (<code>HaviHub.GameSandbox.…</code>, con su carpeta en <code>%LOCALAPPDATA%\Packages</code>), así un perfil no alcanza a los demás, y le da permiso sobre las carpetas que el juego puede usar. Si quitas una carpeta o apagas Descargas, el permiso se retira la próxima vez que abras un perfil. El juego también puede ver los nombres de las carpetas que llevan a las que usa (por ejemplo, las de tu carpeta de usuario), pero no lo que tienen dentro.</li>
+      </ul>
 
       <h3>Con qué se conecta</h3>
       <p>Cada uno de estos servicios recibe tu dirección IP al conectarse, como cualquier sitio que visitas, y tiene su propia política de privacidad.</p>
@@ -141,6 +150,7 @@
       <ul>
         <li>Desinstala Havi Hub como se explica en la <a href="/code-signing-policy/#desinstalar">Code signing policy</a>.</li>
         <li>Al desinstalarlo, tus perfiles y cuentas se quedan en la carpeta de datos, por si lo vuelves a instalar. Para borrar todo, elimina esa carpeta.</li>
+        <li>En Windows, desinstalar Havi Hub también borra los AppContainers del aislamiento del juego. Si usas la versión portable o el ZIP, puedes borrar sus carpetas, las que empiezan con <code>havihub.gamesandbox</code> en <code>%LOCALAPPDATA%\Packages</code>.</li>
         <li>Si también quieres revocar el acceso a tu cuenta de Microsoft, hazlo desde la configuración de privacidad de tu cuenta, en la lista de aplicaciones que tienen acceso a ella.</li>
       </ul>
 
@@ -154,7 +164,7 @@
     <!-- ===================================================== English -->
     <article data-l="en">
       <h1>Privacy</h1>
-      <p class="updated">Last updated: November 18, 2026.</p>
+      <p class="updated">Last updated: December 3, 2026.</p>
       <p class="lead">This page explains what data the havihub.github.io website and the Havi Hub app use, and which services they connect to. Havi Hub is a personal, open-source project made by me, Havikun.</p>
 
       <h2>In short</h2>
@@ -183,6 +193,15 @@
         <li>Your Havi Hub settings.</li>
       </ul>
       <p>Everything is kept in Havi Hub's data folder: <code>%APPDATA%\havihub</code> on Windows and <code>~/.config/havihub</code> on Linux. You can open it from Settings → Minecraft → Havi Hub data folder.</p>
+
+      <h3>The game sandbox</h3>
+      <p>If you turn it on in Settings → Privacy, the game and its mods run walled off from the rest of your computer. It is off by default. The sandbox sends nothing anywhere and does not change which services the game connects to: it only limits what the game can see on your computer.</p>
+      <ul>
+        <li>The game can read and write its profile's game folder, and read the rest of its profile, the libraries and assets the profiles share, Java and, if you allow it, the Downloads folder and the folders you add. If you turn off the internet connection, it can't connect to anything either.</li>
+        <li>It doesn't see your saved accounts, Havi Hub's settings, the other profiles or the rest of your files. As with any launcher, it does get the session of the account you play with, which it needs to join servers.</li>
+        <li>The list of what the game may use (and on Windows, the list of the AppContainers made) is kept in the <code>sandbox</code> folder, inside Havi Hub's data folder.</li>
+        <li>On Linux, the sandbox is made by bubblewrap, which has to be installed on the system. On Windows, Havi Hub creates an AppContainer for each profile (<code>HaviHub.GameSandbox.…</code>, with its folder in <code>%LOCALAPPDATA%\Packages</code>), so one profile can't reach the others, and gives it access to the folders the game may use. If you remove a folder or turn off Downloads, the access is taken back the next time you open a profile. The game can also see the names of the folders on the way to the ones it uses (such as those in your user folder), but not what is in them.</li>
+      </ul>
 
       <h3>What it connects to</h3>
       <p>Each of these services receives your IP address when the app connects to it, like any site you visit, and has its own privacy policy.</p>
@@ -214,6 +233,7 @@
       <ul>
         <li>Uninstall Havi Hub as explained in the <a href="/code-signing-policy/#uninstall">Code signing policy</a>.</li>
         <li>Uninstalling leaves your profiles and accounts in the data folder, in case you install it again. To delete everything, delete that folder.</li>
+        <li>On Windows, uninstalling Havi Hub also removes the game sandbox's AppContainers. If you use the portable version or the ZIP, you can delete their folders, the ones starting with <code>havihub.gamesandbox</code> in <code>%LOCALAPPDATA%\Packages</code>.</li>
         <li>If you also want to revoke access to your Microsoft account, do it from your account's privacy settings, in the list of apps that can access it.</li>
       </ul>
 

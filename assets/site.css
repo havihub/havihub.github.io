@@ -289,6 +289,13 @@ html.js .compare:not(.is-in) { opacity: 0; transform: translateY(28px); }
 .c2 { grid-column: 3 / span 2; grid-row: 2; }
 .c7 { grid-column: 1; grid-row: 3; }
 .c8 { grid-column: 2 / span 3; grid-row: 3; }
+.c9 { grid-column: 1 / span 4; grid-row: 4; }
+@media (min-width: 1081px) {
+  /* the whole row: the text on the left, what the mods see on the right */
+  .c9 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; column-gap: 48px; }
+  .c9 > .ico { grid-column: 1; }
+  .c9 > .deco { grid-column: 2; grid-row: 1 / span 3; align-self: center; padding-top: 0; }
+}
 
 /* migration: profiles, worlds and keys going from the other launchers to
    Havi Hub. Every lane carries the three items in turns (--slot), so each
@@ -327,6 +334,12 @@ html.js .compare:not(.is-in) { opacity: 0; transform: translateY(28px); }
 .ez-node svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
 .ez-ok svg, .ez-tip svg { color: var(--accent); }
 .ez-tip { border-color: rgba(var(--accent-rgb), 0.45); }
+/* the sandbox: what the mods see, and what stays out of their reach */
+.jail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.jl-col { display: grid; align-content: start; gap: 8px; padding: 12px; border-radius: 12px; border: 1px dashed rgba(var(--accent-rgb), 0.5); background: rgba(var(--accent-rgb), 0.04); }
+.jl-out { border: 1px solid var(--hair); background: rgba(0, 0, 0, 0.18); }
+.jl-head { margin: 0 2px 2px; color: var(--muted); font: 600 12px var(--body); letter-spacing: 0.04em; text-transform: uppercase; }
+.jl-no { color: var(--muted); }
 .ez-arrow { position: relative; height: 1px; margin: 0 6px; background: #2a2c33; }
 .ez-arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1.5px solid #454955; border-right: 1.5px solid #454955; transform: rotate(45deg); }
 .ez-arrow i { position: absolute; left: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: ez-go 2.6s var(--ease) infinite; }
@@ -654,6 +667,9 @@ footer p + p { margin-top: 10px; max-width: 80ch; }
   section.block, #funciones { padding-top: 96px; }
   .hero { padding-top: 64px; }
   .bento { margin-top: 64px; }
+}
+@media (max-width: 520px) {
+  .jail { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .dl-grid { grid-template-columns: minmax(0, 1fr); }
