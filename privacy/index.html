@@ -81,7 +81,7 @@
     <!-- ===================================================== Español -->
     <article data-l="es">
       <h1>Privacidad</h1>
-      <p class="updated">Última actualización: 3 de diciembre de 2026.</p>
+      <p class="updated">Última actualización: 23 de diciembre de 2026.</p>
       <p class="lead">Esta página explica qué datos usan el sitio havihub.github.io y la aplicación Havi Hub, y con qué servicios se conectan. Havi Hub es un proyecto personal y de código abierto que hago yo, Havikun.</p>
 
       <h2>En resumen</h2>
@@ -89,7 +89,7 @@
         <li>Havi Hub no tiene servidores propios, no muestra anuncios y no envía estadísticas ni datos de uso.</li>
         <li>Tus cuentas, perfiles y ajustes se guardan solo en tu computadora.</li>
         <li>Para funcionar, la aplicación se conecta a servicios como Microsoft, Mojang, CurseForge, Modrinth y GitHub. Más abajo está la lista completa, con lo que hace en cada uno.</li>
-        <li>Mis redes en la página de Inicio se cargan solas solo si lo aceptas: la primera vez que abres Havi Hub te lo pregunta, y antes de eso no se conectan. También puedes hacer que se carguen solo cuando abres una, en Ajustes → Privacidad.</li>
+        <li>Mis redes en la página de Inicio se cargan solo cuando abres una; antes de eso no se conectan. En Ajustes → Privacidad puedes hacer que se carguen solas, u ocultarlas.</li>
       </ul>
 
       <h2>Este sitio web</h2>
@@ -109,7 +109,7 @@
         <li>Tus cuentas de Minecraft. El inicio de sesión con Microsoft lo hace el motor de juego, Prism Launcher, con la aplicación de Havi Hub registrada en Microsoft, y la sesión queda guardada en la carpeta de datos de Havi Hub.</li>
         <li>Tus ajustes de Havi Hub.</li>
       </ul>
-      <p>Todo queda en la carpeta de datos de Havi Hub: <code>%APPDATA%\havihub</code> en Windows y <code>~/.config/havihub</code> en Linux. Puedes abrirla desde Ajustes → Minecraft → Carpeta de datos de Havi Hub.</p>
+      <p>Todo queda en la carpeta de datos de Havi Hub: <code>%APPDATA%\havihub</code> en Windows y <code>~/.local/share/havihub</code> en Linux (los ajustes, en <code>~/.config/havihub</code>). Puedes abrirla desde Ajustes → Launcher → Carpeta de datos de Havi Hub.</p>
 
       <h3>El aislamiento del juego</h3>
       <p>El juego y sus mods se abren aislados del resto de tu computadora. Viene activado en todos los perfiles; se puede quitar en Ajustes → Privacidad (o solo a un perfil, en sus opciones), y antes de hacerlo Havi Hub te avisa de los riesgos. El aislamiento no envía nada a ningún lado ni cambia los servicios a los que se conecta el juego: solo limita lo que el juego puede ver en tu computadora.</p>
@@ -128,16 +128,21 @@
           <tr><td>Microsoft y Xbox Live</td><td>Iniciar sesión con tu cuenta de Microsoft.</td><td>Cuando agregas una cuenta o se renueva la sesión.</td></tr>
           <tr><td>Mojang<span class="hosts">api.minecraftservices.com, sessionserver.mojang.com, api.mojang.com, piston-meta.mojang.com y los servidores de descarga de Mojang</span></td><td>Tu perfil y tu skin, la lista de versiones del juego y los archivos que necesita para jugar.</td><td>Al iniciar sesión, al cambiar tu skin y al instalar o abrir un perfil. Si no tienes el juego, también la primera vez que abres Havi Hub.</td></tr>
           <tr><td>CurseForge y Modrinth<span class="hosts">api.curseforge.com, api.modrinth.com y sus servidores de archivos e imágenes</span></td><td>Buscar, instalar y actualizar mods, modpacks y otros contenidos. La lista de la pestaña Servidores también viene de Modrinth. Si la descripción de un mod trae un video de YouTube, ese video se carga desde YouTube.</td><td>Cuando abres Inicio en el diseño de Modrinth (modpacks populares), Descubrir, Explorar, Servidores o el contenido de un perfil (para buscar actualizaciones), y cuando instalas o actualizas algo.</td></tr>
-          <tr><td>GitHub y Prism Launcher<span class="hosts">api.github.com, github.com, meta.prismlauncher.org</span></td><td>Descargar y actualizar el motor de juego, y las listas de versiones de Minecraft y de los cargadores de mods.</td><td>La primera vez que abres Havi Hub y cuando revisa si hay versiones nuevas.</td></tr>
+          <tr><td>MCIM<span class="hosts">mod.mcimirror.top</span></td><td>Buscar y ver lo de CurseForge sin una API key. Es un mirror de la comunidad, que no es de CurseForge.</td><td>Solo si Havi Hub no tiene una key de CurseForge; las versiones oficiales traen una. Se puede apagar en Ajustes → Addons.</td></tr>
+          <tr><td>GitHub y Prism Launcher<span class="hosts">api.github.com, github.com, meta.prismlauncher.org</span></td><td>Descargar y actualizar el motor de juego, y las listas de versiones de Minecraft y de los cargadores de mods.</td><td>La primera vez que abres Havi Hub y cuando revisa si hay versiones nuevas, lo que se puede apagar en Ajustes → Launcher.</td></tr>
+          <tr><td>Cargadores de mods<span class="hosts">meta.fabricmc.net, meta.quiltmc.org, maven.minecraftforge.net, maven.neoforged.net, meta.legacyfabric.net, download.cleanroommc.com</span></td><td>Las versiones y los archivos de Fabric, Quilt, Forge, NeoForge, Legacy Fabric y Cleanroom.</td><td>Cuando creas, instalas, abres o compartes un perfil que usa uno de ellos.</td></tr>
+          <tr><td>Adoptium<span class="hosts">api.adoptium.net, github.com</span></td><td>Descargar Java.</td><td>Cuando un perfil necesita una versión de Java que no tienes.</td></tr>
+          <tr><td>Avisos sobre mods y servidores<span class="hosts">raw.githubusercontent.com</span></td><td>La lista de avisos de Havi Hub sobre mods y servidores, que está en su repositorio de GitHub. No se envía qué mods tienes.</td><td>Como mucho una vez al día, al ver mods o servidores.</td></tr>
           <tr><td>Servidores de Minecraft</td><td>Mostrar su estado y su ping, y entrar a jugar.</td><td>Cuando ves la lista de servidores o entras a uno.</td></tr>
-          <tr><td>YouTube, Twitch y Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Mostrar mis redes en Inicio: mis últimos videos, si estoy en vivo y mis enlaces. Solo se descarga información pública de esos canales.</td><td>Poco después de abrir Havi Hub, una vez que respondiste la pregunta del primer inicio, y de nuevo al abrir una de ellas si pasaron más de 15 minutos. Con la carga automática desactivada, solo cuando abres una.</td></tr>
-          <tr><td>X, Instagram y TikTok</td><td>Mostrar mis perfiles dentro de la aplicación.</td><td>Solo cuando pasas el mouse sobre ellos o los abres. Con la carga automática desactivada, solo cuando los abres.</td></tr>
+          <tr><td>YouTube, Twitch y Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Mostrar mis redes en Inicio: mis últimos videos, si estoy en vivo y mis enlaces. Solo se descarga información pública de esos canales.</td><td>Solo cuando abres una. Si activas la carga automática, también poco después de abrir Havi Hub.</td></tr>
+          <tr><td>X, Instagram y TikTok</td><td>Mostrar mis perfiles dentro de la aplicación.</td><td>Solo cuando los abres. Con la carga automática activada, también cuando pasas el mouse sobre ellos.</td></tr>
+          <tr><td>Discord</td><td>Mostrar en tu perfil de Discord a qué juegas, y que tus amigos puedan pedir unirse. Havi Hub se lo dice a la app de Discord de tu computadora, y ella se conecta a Discord.</td><td>Mientras juegas, si la app de Discord está abierta. Se puede apagar en Ajustes → Privacidad.</td></tr>
           <tr><td>mclo.gs<span class="hosts">api.mclo.gs</span></td><td>Compartir un log para pedir ayuda con un error.</td><td>Solo cuando presionas el botón para subirlo.</td></tr>
         </tbody>
       </table>
 
       <h3>Mis redes en Inicio</h3>
-      <p>La primera vez que abres Havi Hub, la bienvenida te pregunta si mis redes se cargan solas o solo cuando abres una (si actualizas desde una versión anterior, la pregunta aparece en un aviso). Hasta que respondas, no se conectan a nada. Después puedes cambiarlo cuando quieras en Ajustes → Privacidad. Con la carga automática desactivada, las redes siguen en Inicio, pero Havi Hub no se conecta a YouTube, Twitch, Linktree, X, Instagram ni TikTok hasta que abras una.</p>
+      <p>Mis redes están en Inicio, pero Havi Hub no se conecta a YouTube, Twitch, Linktree, X, Instagram ni TikTok hasta que abres una. En Ajustes → Privacidad puedes hacer que se carguen solas, u ocultarlas de Inicio: ocultas, no se conectan a nada. Si actualizas desde una versión de prueba que no te lo preguntó, un aviso te deja elegir, y hasta que respondas no se conectan.</p>
 
       <h3>Lo que Havi Hub no hace</h3>
       <ul>
@@ -164,7 +169,7 @@
     <!-- ===================================================== English -->
     <article data-l="en">
       <h1>Privacy</h1>
-      <p class="updated">Last updated: December 3, 2026.</p>
+      <p class="updated">Last updated: December 23, 2026.</p>
       <p class="lead">This page explains what data the havihub.github.io website and the Havi Hub app use, and which services they connect to. Havi Hub is a personal, open-source project made by me, Havikun.</p>
 
       <h2>In short</h2>
@@ -172,7 +177,7 @@
         <li>Havi Hub has no servers of its own, shows no ads and sends no statistics or usage data.</li>
         <li>Your accounts, profiles and settings are only stored on your computer.</li>
         <li>To work, the app connects to services such as Microsoft, Mojang, CurseForge, Modrinth and GitHub. The full list, with what it does on each one, is below.</li>
-        <li>My social media on the Home page loads on its own only if you agree: Havi Hub asks the first time you open it, and nothing connects before that. You can also have it load only when you open a channel, in Settings → Privacy.</li>
+        <li>My social media on the Home page loads only when you open a channel; nothing connects before that. In Settings → Privacy you can have it load on its own, or hide it.</li>
       </ul>
 
       <h2>This website</h2>
@@ -192,7 +197,7 @@
         <li>Your Minecraft accounts. Signing in with Microsoft is done by the game engine, Prism Launcher, with Havi Hub's app registered with Microsoft, and the session is kept in Havi Hub's data folder.</li>
         <li>Your Havi Hub settings.</li>
       </ul>
-      <p>Everything is kept in Havi Hub's data folder: <code>%APPDATA%\havihub</code> on Windows and <code>~/.config/havihub</code> on Linux. You can open it from Settings → Minecraft → Havi Hub data folder.</p>
+      <p>Everything is kept in Havi Hub's data folder: <code>%APPDATA%\havihub</code> on Windows and <code>~/.local/share/havihub</code> on Linux (the settings, in <code>~/.config/havihub</code>). You can open it from Settings → Launcher → Havi Hub data folder.</p>
 
       <h3>The game sandbox</h3>
       <p>The game and its mods run walled off from the rest of your computer. It is on by default for every profile; you can turn it off in Settings → Privacy (or for one profile, in its options), and Havi Hub warns you of the risks before you do. The sandbox sends nothing anywhere and does not change which services the game connects to: it only limits what the game can see on your computer.</p>
@@ -211,16 +216,21 @@
           <tr><td>Microsoft and Xbox Live</td><td>Signing in with your Microsoft account.</td><td>When you add an account or the session is renewed.</td></tr>
           <tr><td>Mojang<span class="hosts">api.minecraftservices.com, sessionserver.mojang.com, api.mojang.com, piston-meta.mojang.com and Mojang's download servers</span></td><td>Your profile and skin, the list of game versions and the files the game needs to run.</td><td>When you sign in, change your skin, and install or open a profile. If you don't have the game yet, also the first time you open Havi Hub.</td></tr>
           <tr><td>CurseForge and Modrinth<span class="hosts">api.curseforge.com, api.modrinth.com and their file and image servers</span></td><td>Finding, installing and updating mods, modpacks and other content. The list in the Servers tab also comes from Modrinth. If a mod's description includes a YouTube video, that video loads from YouTube.</td><td>When you open Home in the Modrinth-style layout (popular modpacks), Discover, Browse, Servers or a profile's content (to look for updates), and when you install or update something.</td></tr>
-          <tr><td>GitHub and Prism Launcher<span class="hosts">api.github.com, github.com, meta.prismlauncher.org</span></td><td>Downloading and updating the game engine, and the lists of Minecraft and mod loader versions.</td><td>The first time you open Havi Hub and when it checks for new versions.</td></tr>
+          <tr><td>MCIM<span class="hosts">mod.mcimirror.top</span></td><td>Finding and viewing CurseForge content without an API key. It is a community mirror, not CurseForge's.</td><td>Only if Havi Hub has no CurseForge key; the official releases include one. It can be turned off in Settings → Addons.</td></tr>
+          <tr><td>GitHub and Prism Launcher<span class="hosts">api.github.com, github.com, meta.prismlauncher.org</span></td><td>Downloading and updating the game engine, and the lists of Minecraft and mod loader versions.</td><td>The first time you open Havi Hub and when it checks for new versions, which can be turned off in Settings → Launcher.</td></tr>
+          <tr><td>Mod loaders<span class="hosts">meta.fabricmc.net, meta.quiltmc.org, maven.minecraftforge.net, maven.neoforged.net, meta.legacyfabric.net, download.cleanroommc.com</span></td><td>The versions and files of Fabric, Quilt, Forge, NeoForge, Legacy Fabric and Cleanroom.</td><td>When you create, install, open or share a profile that uses one of them.</td></tr>
+          <tr><td>Adoptium<span class="hosts">api.adoptium.net, github.com</span></td><td>Downloading Java.</td><td>When a profile needs a Java version you don't have.</td></tr>
+          <tr><td>Notes about mods and servers<span class="hosts">raw.githubusercontent.com</span></td><td>Havi Hub's list of notes about mods and servers, kept in its GitHub repository. Which mods you have is not sent.</td><td>At most once a day, when you look at mods or servers.</td></tr>
           <tr><td>Minecraft servers</td><td>Showing their status and ping, and joining them.</td><td>When you look at the server list or join a server.</td></tr>
-          <tr><td>YouTube, Twitch and Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Showing my social media on the Home page: my latest videos, whether I'm live and my links. Only public information from those channels is downloaded.</td><td>Shortly after Havi Hub opens, once you have answered the first-start question, and again when you open one of them if more than 15 minutes have passed. With the automatic loading turned off, only when you open one.</td></tr>
-          <tr><td>X, Instagram and TikTok</td><td>Showing my profiles inside the app.</td><td>Only when you hover over them or open them. With the automatic loading turned off, only when you open them.</td></tr>
+          <tr><td>YouTube, Twitch and Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Showing my social media on the Home page: my latest videos, whether I'm live and my links. Only public information from those channels is downloaded.</td><td>Only when you open one. If you turn on the automatic loading, also shortly after Havi Hub opens.</td></tr>
+          <tr><td>X, Instagram and TikTok</td><td>Showing my profiles inside the app.</td><td>Only when you open them. With the automatic loading turned on, also when you hover over them.</td></tr>
+          <tr><td>Discord</td><td>Showing on your Discord profile what you are playing, and letting your friends ask to join. Havi Hub tells the Discord app on your computer, which connects to Discord.</td><td>While you play, if the Discord app is open. It can be turned off in Settings → Privacy.</td></tr>
           <tr><td>mclo.gs<span class="hosts">api.mclo.gs</span></td><td>Sharing a log to ask for help with an error.</td><td>Only when you press the button to upload it.</td></tr>
         </tbody>
       </table>
 
       <h3>My social media on the Home page</h3>
-      <p>The first time you open Havi Hub, the welcome asks whether my social media loads on its own or only when you open a channel (if you update from an earlier version, the question comes up in a dialog). Until you answer, nothing connects. You can change it at any time afterwards in Settings → Privacy. With the automatic loading turned off, the channels stay on the Home page, but Havi Hub does not connect to YouTube, Twitch, Linktree, X, Instagram or TikTok until you open one.</p>
+      <p>My channels are on the Home page, but Havi Hub does not connect to YouTube, Twitch, Linktree, X, Instagram or TikTok until you open one. In Settings → Privacy you can have them load on their own, or hide them from the Home page: hidden, they connect to nothing. If you update from a test version that never asked, a dialog lets you choose, and nothing connects until you answer.</p>
 
       <h3>What Havi Hub does not do</h3>
       <ul>
