@@ -32,9 +32,11 @@
     });
   }
 
+  // each screenshot in 4K, and in the size the page shows it in (-small)
   function shot(name, s, l) { return "/assets/shots/" + (s || style()) + "/" + (l || lang()) + "/" + name + ".webp"; }
+  function small(name, s, l) { return shot(name + "-small", s, l); }
   // a screenshot with data-shot-style always shows that style (the comparison of both)
-  function shotOf(img, s, l) { return shot(img.getAttribute("data-shot"), img.getAttribute("data-shot-style") || s, l); }
+  function shotOf(img, s, l) { return small(img.getAttribute("data-shot"), img.getAttribute("data-shot-style") || s, l); }
 
   function applyView() {
     translate(document);
@@ -282,7 +284,8 @@
     if (!on || !on.offsetWidth) return;
     if (instant) ink.style.transition = "none";
     ink.style.width = on.offsetWidth + "px";
-    ink.style.transform = "translateX(" + on.offsetLeft + "px)";
+    ink.style.height = on.offsetHeight + "px";
+    ink.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
     if (instant) { ink.getBoundingClientRect(); ink.style.transition = ""; }
   }
 
@@ -579,8 +582,8 @@
     }
     function tf(x, y, s) { return "translate3d(" + x + "px," + y + "px,0) scale(" + s + ")"; }
     function thumb(i) { return $("img", triggers[i]); }
-    function natural(i) { return Number(thumb(i).getAttribute("width")) || 1600; }
-    function ratio(i) { return natural(i) / (Number(thumb(i).getAttribute("height")) || 900); }
+    function natural(i) { return Number(thumb(i).getAttribute("width")) || 1760; }
+    function ratio(i) { return natural(i) / (Number(thumb(i).getAttribute("height")) || 990); }
 
     // where the screenshot sits when it fits the screen
     function layout() {
@@ -665,7 +668,14 @@
       count.textContent = (index + 1) + " / " + triggers.length;
       var figure = triggers[index].closest("figure");
       var text = figure && $("figcaption", figure);
-      caption.innerHTML = text ? text.innerHTML : "";
+      // the page's captions leave out the name its tab already gives; here it goes first
+      var owner = triggers[index].closest("[data-theme-shot]");
+      owner = owner ? $('[data-theme="' + owner.getAttribute("data-theme-shot") + '"]') : triggers[index].closest(".pane");
+      if (owner && owner.classList.contains("pane")) owner = $("#" + owner.getAttribute("aria-labelledby"));
+      var name = owner ? [].map.call(owner.querySelectorAll("[data-l]"), function (l) {
+        return '<span data-l="' + l.getAttribute("data-l") + '">' + l.innerHTML + ".</span>";
+      }).join("").replace(/\?\./g, "?") : "";
+      caption.innerHTML = (name ? "<strong>" + name + "</strong> " : "") + (text ? text.innerHTML : "");
       img.alt = thumb(index).alt;
     }
 
@@ -673,8 +683,20 @@
       [i - 1, i + 1].forEach(function (j) {
         var n = triggers.length;
         var p = new Image();
-        p.src = shot(triggers[(j + n) % n].getAttribute("data-lb"));
+        p.src = small(triggers[(j + n) % n].getAttribute("data-lb"));
       });
+    }
+
+    // the page's size first, which is already loaded, and the 4K one in its
+    // place as soon as it is ready
+    function show() {
+      var name = triggers[index].getAttribute("data-lb");
+      var big = new Image();
+      var swap = function () { if (img.getAttribute("src") === from) img.src = big.src; };
+      var from = small(name);
+      img.src = from;
+      big.src = shot(name);
+      if (big.decode) big.decode().then(swap, function () {}); else big.onload = swap;
     }
 
     function reset() {
@@ -686,7 +708,7 @@
     function open(i) {
       index = i;
       reset();
-      img.src = shot(triggers[i].getAttribute("data-lb"));
+      show();
       describe();
       lb.showModal();
       root.classList.add("lb-lock");
@@ -764,7 +786,7 @@
       var swap = function () {
         index = next;
         reset();
-        img.src = shot(triggers[index].getAttribute("data-lb"));
+        show();
         layout();
         apply();
         describe();
@@ -952,7 +974,7 @@
     return {
       refresh: function () {
         if (!lb.open) return;
-        img.src = shot(triggers[index].getAttribute("data-lb"));
+        show();
         describe();
       }
     };
