@@ -1,28 +1,52 @@
 name: Auto-merge work branches
 
-# Every push to a work branch (any branch but main) is squashed into main,
-# the branch is deleted and the deploy/build of this repo is started.
+# Every push to a work branch (any branch but main) by an administrator of
+# the repository is squashed into main, the branch is deleted and the page is
+# built. Anyone else's branch waits for a pull request.
 on:
   push:
     branches-ignore: ["main", "gh-pages"]
 
 permissions:
-  contents: write
-  actions: write
-  pages: write
+  contents: read
 
 concurrency:
   group: auto-merge-main
   cancel-in-progress: false
 
 jobs:
-  merge:
+  # Only a push from someone who administers the repository goes straight to
+  # main: anyone else who can push (a collaborator, a token that leaked) has
+  # their branch kept for a pull request, which needs a review
+  who:
+    if: github.event.repository.fork == false
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      admin: ${{ steps.perm.outputs.admin }}
+    steps:
+      - id: perm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          perm=$(gh api "repos/${{ github.repository }}/collaborators/$ACTOR/permission" --jq .permission 2>/dev/null || echo none)
+          echo "$ACTOR: $perm"
+          if [ "$perm" = admin ]; then echo "admin=1" >> "$GITHUB_OUTPUT"; else echo "::notice::$ACTOR is not an administrator: $GITHUB_REF_NAME waits for a pull request."; fi
+
+  merge:
+    needs: who
+    if: github.event.repository.fork == false && needs.who.outputs.admin == '1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
     env:
       BRANCH: ${{ github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
           fetch-depth: 0
@@ -35,23 +59,27 @@ jobs:
           git config user.name "$OWNER_NAME"
           git config user.email "$OWNER_EMAIL"
           git fetch origin "$BRANCH"
+          # only what this push brought: whoever pushed after it is looked at
+          # in that push's own run
+          if [ "$(git rev-parse "origin/$BRANCH")" != "$GITHUB_SHA" ]; then
+            echo "::notice::$BRANCH moved after this push: left for its own run."
+            exit 0
+          fi
           # one short line (55 characters at most), never a trailer
-          msg=$(git log -1 --format=%s "origin/$BRANCH" | sed -E 's/[[:space:]]+$//' | cut -c1-55)
-          git merge --squash "origin/$BRANCH"
+          msg=$(git log -1 --format=%s "$GITHUB_SHA" | sed -E 's/[[:space:]]+$//' | cut -c1-55)
+          git merge --squash "$GITHUB_SHA"
           if git diff --cached --quiet; then
             echo "Nothing new to merge"
           else
             git commit -m "$msg" --author="$OWNER_NAME <$OWNER_EMAIL>"
             git push origin HEAD:main
           fi
+          echo "DONE=1" >> "$GITHUB_ENV"
 
       - name: Delete the branch
-        run: git push origin --delete "$BRANCH" || true
+        if: env.DONE == '1'
+        run: git push --force-with-lease="refs/heads/$BRANCH:$GITHUB_SHA" origin --delete "$BRANCH" || true
 
-      - name: Start the deploy / build
-        run: |
-          if [ "${{ github.repository }}" = "havihub/HaviHub" ]; then
-            gh workflow run release.yml --ref main --repo "${{ github.repository }}"
-          else
-            gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (Pages may build from the push already)"
-          fi
+      - name: Build the page
+        if: env.DONE == '1'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (Pages may build from the push already)"
