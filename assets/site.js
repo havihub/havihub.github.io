@@ -366,7 +366,7 @@
 
   var os = platform();
   var mainOs = os === "linux" ? "linux" : "windows";
-  var release; // undefined: not known yet | null: no version published yet | the latest release
+  var release; // undefined: not known yet | null: no version published yet | false: GitHub didn't answer | the latest release
   var PATTERNS = {
     setup: /-Setup\.exe$/i,
     portable: /-portable\.exe$/i,
@@ -395,56 +395,66 @@
     $$("[data-rec]").forEach(function (tag) { tag.hidden = tag.getAttribute("data-rec") !== mainOs; });
   }
 
+  // the files of a release that the page has a button for
+  function filesOf(r) {
+    var files = {};
+    ((r && r.assets) || []).forEach(function (a) {
+      for (var key in PATTERNS) if (PATTERNS[key].test(a.name)) files[key] = a;
+    });
+    return files;
+  }
+
+  // The newest version with the main file for this computer's system; if none
+  // has it, the newest with any file (one can be published before its files).
+  function latest(list) {
+    var usable = (list || []).filter(function (r) { return !r.draft && !r.prerelease && Object.keys(filesOf(r)).length; });
+    var key = mainOs === "linux" ? "appimage" : "setup";
+    return usable.filter(function (r) { return filesOf(r)[key]; })[0] || usable[0] || null;
+  }
+
   function renderRelease() {
     if (!get) return;
-    var assets = {};
-    if (release && release.assets) {
-      release.assets.forEach(function (a) {
-        for (var key in PATTERNS) if (PATTERNS[key].test(a.name)) assets[key] = a;
-      });
-    }
-    // no release yet (or GitHub can't be reached): nothing can be clicked;
-    // each button turns on by itself once its file is in a release
-    var none = !release || !Object.keys(assets).length;
-    var lock = function (a, off) {
-      if (off) {
+    var assets = filesOf(release);
+    // no release yet: nothing can be clicked; each button turns on by itself
+    // once its file is in a release. GitHub didn't answer: every button leads
+    // to the page with the files.
+    var unknown = release === false;
+    var none = !release && !unknown;
+    var link = function (a, asset) {
+      if (asset || unknown) {
+        a.href = asset ? asset.browser_download_url : RELEASES + "/latest";
+        a.removeAttribute("aria-disabled");
+        a.removeAttribute("tabindex");
+      } else {
         a.removeAttribute("href");
         a.setAttribute("aria-disabled", "true");
         a.setAttribute("tabindex", "-1");
-      } else {
-        a.removeAttribute("aria-disabled");
-        a.removeAttribute("tabindex");
       }
     };
     $$("a.dl[data-asset]").forEach(function (a) {
       var asset = assets[a.getAttribute("data-asset")];
-      if (asset) a.href = asset.browser_download_url;
       var size = $(".size", a);
       if (size) size.textContent = asset ? megabytes(asset.size) : "";
-      a.classList.toggle("off", !asset);
-      lock(a, !asset);
+      a.classList.toggle("off", !asset && !unknown);
+      link(a, asset);
     });
     $$("a[data-os]", get).forEach(function (button) {
       var main = button.classList.contains("btn-main");
       var asset = assets[button.getAttribute("data-asset")];
-      if (asset) button.href = asset.browser_download_url;
       $("[data-size]", button).textContent = main && asset ? megabytes(asset.size) : "";
-      $("[data-soon]", button).hidden = !(main && !asset);
-      button.hidden = !main && !asset;
-      lock(button, !asset);
+      $("[data-soon]", button).hidden = !main || Boolean(asset) || unknown;
+      button.hidden = !main && !asset && !unknown;
+      link(button, asset);
     });
     $("#get-gh").hidden = !none;
 
-    var note = none ? "none" : os === "mobile" ? "mobile" : os === "mac" ? "mac" : "normal";
+    var note = none ? "none" : os === "mobile" ? "mobile" : os === "mac" ? "mac" : unknown ? "unknown" : "normal";
     $$("[data-note]").forEach(function (el) { el.hidden = el.getAttribute("data-note") !== note; });
 
-    var version = release && release.tag_name;
-    $$("[data-rel]").forEach(function (el) {
-      var kind = el.getAttribute("data-rel");
-      el.hidden = !(kind === "none" ? none : Boolean(version));
-    });
-    if (version) {
-      $$("[data-ver]").forEach(function (el) { el.textContent = version.replace(/^v/, ""); });
+    var line = none ? "none" : unknown ? "unknown" : "version";
+    $$("[data-rel]").forEach(function (el) { el.hidden = el.getAttribute("data-rel") !== line; });
+    if (release) {
+      $$("[data-ver]").forEach(function (el) { el.textContent = String(release.tag_name || "").replace(/^v/, ""); });
       var when = new Date(release.published_at);
       var opts = { day: "numeric", month: "long", year: "numeric" };
       $$("[data-date]").forEach(function (el) {
@@ -456,16 +466,16 @@
   if (get) {
     // the list (200 even when empty) instead of /latest, which answers 404
     // until the first release and leaves an error in the console
-    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=5", { headers: { Accept: "application/vnd.github+json" } })
+    var answer = function (r) { release = r; renderRelease(); };
+    // (a network that neither answers nor refuses: not left waiting for it)
+    var late = setTimeout(function () { answer(false); }, 8000);
+    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
       })
-      .then(function (list) {
-        release = (list || []).filter(function (r) { return !r.draft && !r.prerelease; })[0] || null;
-        renderRelease();
-      })
-      .catch(function () { release = null; renderRelease(); });
+      .then(function (list) { clearTimeout(late); answer(latest(list)); })
+      .catch(function () { clearTimeout(late); answer(false); });
   }
 
   /* ------------------------------------------------------------ changelog */

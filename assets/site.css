@@ -541,6 +541,7 @@ section.socials { padding-bottom: 120px; }
 .rel-list[aria-busy="true"] .rel-state[data-state="loading"] { animation: rel-pulse 1.4s ease-in-out infinite; }
 @keyframes rel-pulse { 50% { opacity: 0.5; } }
 .rel-state { color: var(--muted); }
+html:not(.js) .rel-state[data-state="loading"] { display: none; }
 .rel { padding: 24px 26px; border-radius: 18px; border: 1px solid var(--hair); background: var(--card); }
 .rel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .doc .rel-head h2 { margin: 0; font-size: clamp(22px, 2.4vw, 27px); }
