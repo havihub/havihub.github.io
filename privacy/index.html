@@ -2,30 +2,9 @@
 <html lang="es" data-en-doc-title="Privacy · Havi Hub" data-pt-doc-title="Privacidade · Havi Hub">
 <head>
 <meta charset="utf-8">
-<script>
-// The language: the one picked with the button during this visit, or else the
-// first of the browser's languages that the site is written in (English if none).
-(function () {
-  var l = null, s = null;
-  try {
-    var q = new URLSearchParams(location.search).get("lang");
-    if (/^(es|en|pt)$/.test(q)) sessionStorage.setItem("havihub-lang", q);
-    l = sessionStorage.getItem("havihub-lang");
-    s = sessionStorage.getItem("havihub-style");
-    localStorage.removeItem("havihub-lang");
-  } catch (e) {}
-  document.documentElement.setAttribute("data-style", s === "mr" ? "mr" : "cf");
-  if (!/^(es|en|pt)$/.test(l)) {
-    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    l = "en";
-    for (var i = 0; i < list.length; i++) {
-      var c = String(list[i]).slice(0, 2).toLowerCase();
-      if (/^(es|en|pt)$/.test(c)) { l = c; break; }
-    }
-  }
-  document.documentElement.lang = l;
-})();
-</script>
+<!-- Only this site's own scripts run (none written in the page), and it only asks GitHub's API; frame-src is for Ko-fi's panel and its payments. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com; frame-src https:; base-uri 'none'; form-action 'none'">
+<script src="/assets/head.js?v=2027-01d"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad · Havi Hub</title>
 <meta name="description" content="Qué datos usan el sitio y la aplicación Havi Hub, y con qué servicios se conectan." data-en-content="What data the Havi Hub website and app use, and which services they connect to." data-pt-content="Quais dados o site e o aplicativo Havi Hub usam, e a quais serviços se conectam.">
@@ -36,6 +15,9 @@
 <link rel="canonical" href="https://havihub.github.io/privacy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Havi Hub">
+<meta property="og:locale" content="es_LA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:url" content="https://havihub.github.io/privacy/">
 <meta property="og:title" content="Privacidad · Havi Hub">
 <meta property="og:description" content="Qué datos usan el sitio y la aplicación Havi Hub, y con qué servicios se conectan.">
@@ -48,8 +30,8 @@
 <meta name="twitter:description" content="Qué datos usan el sitio y la aplicación Havi Hub, y con qué servicios se conectan.">
 <meta name="twitter:image" content="https://havihub.github.io/assets/portada-1200x630.png">
 <link rel="preload" href="/assets/fonts/hubot-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2027-01c">
-<script src="/assets/site.js?v=2027-01c" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=2027-01d">
+<script src="/assets/site.js?v=2027-01d" defer></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true"><symbol id="h-paths" viewBox="-0.5 -0.5 33 33"><path style="fill:var(--hr)" d="M8.35 2.55L11.00 -0.05L11.00 4.25L8.35 6.85ZM29.35 2.55L32.00 -0.05L32.00 4.25L29.35 6.85ZM8.35 6.75L11.00 4.15L11.00 8.45L8.35 11.05ZM29.35 6.75L32.00 4.15L32.00 8.45L29.35 11.05ZM8.35 10.95L11.00 8.35L11.00 12.65L8.35 15.25ZM29.35 10.95L32.00 8.35L32.00 12.65L29.35 15.25ZM29.35 15.15L32.00 12.55L32.00 16.85L29.35 19.45ZM8.35 19.35L11.00 16.75L11.00 21.05L8.35 23.65ZM29.35 19.35L32.00 16.75L32.00 21.05L29.35 23.65ZM8.35 23.55L11.00 20.95L11.00 25.25L8.35 27.85ZM29.35 23.55L32.00 20.95L32.00 25.25L29.35 27.85ZM8.35 27.75L11.00 25.15L11.00 29.45L8.35 32.05ZM29.35 27.75L32.00 25.15L32.00 29.45L29.35 32.05Z"/><path style="fill:var(--ht)" d="M-0.05 2.65L2.55 0.00L6.85 0.00L4.25 2.65ZM4.15 2.65L6.75 0.00L11.05 0.00L8.45 2.65ZM20.95 2.65L23.55 0.00L27.85 0.00L25.25 2.65ZM25.15 2.65L27.75 0.00L32.05 0.00L29.45 2.65ZM8.35 15.25L10.95 12.60L15.25 12.60L12.65 15.25ZM12.55 15.25L15.15 12.60L19.45 12.60L16.85 15.25ZM16.75 15.25L19.35 12.60L23.65 12.60L21.05 15.25Z"/><path style="fill:var(--hf)" d="M-0.05 2.55L4.25 2.55L4.25 6.85L-0.05 6.85ZM4.15 2.55L8.45 2.55L8.45 6.85L4.15 6.85ZM20.95 2.55L25.25 2.55L25.25 6.85L20.95 6.85ZM25.15 2.55L29.45 2.55L29.45 6.85L25.15 6.85ZM-0.05 6.75L4.25 6.75L4.25 11.05L-0.05 11.05ZM4.15 6.75L8.45 6.75L8.45 11.05L4.15 11.05ZM20.95 6.75L25.25 6.75L25.25 11.05L20.95 11.05ZM25.15 6.75L29.45 6.75L29.45 11.05L25.15 11.05ZM-0.05 10.95L4.25 10.95L4.25 15.25L-0.05 15.25ZM4.15 10.95L8.45 10.95L8.45 15.25L4.15 15.25ZM20.95 10.95L25.25 10.95L25.25 15.25L20.95 15.25ZM25.15 10.95L29.45 10.95L29.45 15.25L25.15 15.25ZM-0.05 15.15L4.25 15.15L4.25 19.45L-0.05 19.45ZM4.15 15.15L8.45 15.15L8.45 19.45L4.15 19.45ZM8.35 15.15L12.65 15.15L12.65 19.45L8.35 19.45ZM12.55 15.15L16.85 15.15L16.85 19.45L12.55 19.45ZM16.75 15.15L21.05 15.15L21.05 19.45L16.75 19.45ZM20.95 15.15L25.25 15.15L25.25 19.45L20.95 19.45ZM25.15 15.15L29.45 15.15L29.45 19.45L25.15 19.45ZM-0.05 19.35L4.25 19.35L4.25 23.65L-0.05 23.65ZM4.15 19.35L8.45 19.35L8.45 23.65L4.15 23.65ZM20.95 19.35L25.25 19.35L25.25 23.65L20.95 23.65ZM25.15 19.35L29.45 19.35L29.45 23.65L25.15 23.65ZM-0.05 23.55L4.25 23.55L4.25 27.85L-0.05 27.85ZM4.15 23.55L8.45 23.55L8.45 27.85L4.15 27.85ZM20.95 23.55L25.25 23.55L25.25 27.85L20.95 27.85ZM25.15 23.55L29.45 23.55L29.45 27.85L25.15 27.85ZM-0.05 27.75L4.25 27.75L4.25 32.05L-0.05 32.05ZM4.15 27.75L8.45 27.75L8.45 32.05L4.15 32.05ZM20.95 27.75L25.25 27.75L25.25 32.05L20.95 32.05ZM25.15 27.75L29.45 27.75L29.45 32.05L25.15 32.05Z"/></symbol></svg>
@@ -95,7 +77,7 @@
       <h2>Este sitio web</h2>
       <ul>
         <li>Está alojado en GitHub Pages. Como cualquier servidor web, GitHub recibe tu dirección IP y los datos técnicos de cada visita; lo que hace con ellos lo explica la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">Declaración de privacidad de GitHub</a>.</li>
-        <li>Al abrir la página principal, tu navegador consulta la API de GitHub (<code>api.github.com</code>) para mostrar la última versión y el tamaño de cada archivo.</li>
+        <li>Al abrir la página principal o el Changelog, tu navegador consulta la API de GitHub (<code>api.github.com</code>) para mostrar las versiones publicadas, sus novedades y el tamaño de cada archivo.</li>
         <li>Las fuentes, imágenes e íconos se cargan desde este mismo sitio. No hay analíticas, píxeles de seguimiento ni publicidad, y el sitio no guarda cookies.</li>
         <li>Si cambias el idioma o el estilo con los botones, tu elección se guarda en tu navegador solo mientras la pestaña siga abierta.</li>
         <li>El formulario de donaciones de Ko-fi se carga solo cuando presionas «Hacer una donación». Desde ese momento rige la <a href="https://more.ko-fi.com/privacy">política de privacidad de Ko-fi</a>, y el pago lo procesan Ko-fi y sus proveedores de pago: yo no recibo los datos de tu tarjeta ni de tu cuenta.</li>
@@ -106,7 +88,7 @@
       <h3>Lo que se guarda en tu computadora</h3>
       <ul>
         <li>Tus perfiles (instancias), con sus mundos, mods y capturas.</li>
-        <li>Tus cuentas de Minecraft. El inicio de sesión con Microsoft lo hace el motor de juego, Prism Launcher, con la aplicación de Havi Hub registrada en Microsoft, y la sesión queda guardada en la carpeta de datos de Havi Hub.</li>
+        <li>Tus cuentas de Minecraft. El inicio de sesión con Microsoft lo hace el motor de juego, Prism Launcher, con la aplicación de Havi Hub registrada en Microsoft, y la sesión queda guardada en la carpeta de datos de Havi Hub, cifrada mientras no juegas si tu sistema lo permite.</li>
         <li>Tus ajustes de Havi Hub.</li>
         <li>Cuándo jugaste cada perfil: su nombre, la versión de Minecraft y la hora en que se abrió y se cerró el juego. Es lo que usa «Tu año en Minecraft», y lo que jugaste antes se lee de los logs del propio juego. Está en el archivo <code>playlog.json</code>, y Havi Hub deja de anotarlo si desactivas el tiempo de juego en Ajustes → Privacidad.</li>
         <li>La lista de los videos que exportaron tus mods, con el lugar donde los guardaste, para mostrarlos en Capturas (<code>videos.json</code>).</li>
@@ -186,7 +168,7 @@
       <h2>This website</h2>
       <ul>
         <li>It is hosted on GitHub Pages. Like any web server, GitHub receives your IP address and the technical details of each visit; what it does with them is explained in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</li>
-        <li>When you open the home page, your browser asks the GitHub API (<code>api.github.com</code>) for the latest version and the size of each file.</li>
+        <li>When you open the home page or the Changelog, your browser asks the GitHub API (<code>api.github.com</code>) for the published versions, what they bring and the size of each file.</li>
         <li>Fonts, images and icons are loaded from this same site. There are no analytics, tracking pixels or ads, and the site sets no cookies.</li>
         <li>If you change the language or the style with the buttons, your choice is kept in your browser only while the tab stays open.</li>
         <li>The Ko-fi donation form only loads when you press “Make a donation”. From then on, <a href="https://more.ko-fi.com/privacy">Ko-fi's privacy policy</a> applies, and the payment is handled by Ko-fi and its payment providers: I never receive your card or account details.</li>
@@ -197,7 +179,7 @@
       <h3>What is stored on your computer</h3>
       <ul>
         <li>Your profiles (instances), with their worlds, mods and screenshots.</li>
-        <li>Your Minecraft accounts. Signing in with Microsoft is done by the game engine, Prism Launcher, with Havi Hub's app registered with Microsoft, and the session is kept in Havi Hub's data folder.</li>
+        <li>Your Minecraft accounts. Signing in with Microsoft is done by the game engine, Prism Launcher, with Havi Hub's app registered with Microsoft, and the session is kept in Havi Hub's data folder, encrypted while you aren't playing if your system allows it.</li>
         <li>Your Havi Hub settings.</li>
         <li>When you played each profile: its name, the Minecraft version and the time the game opened and closed. “Your year in Minecraft” uses it, and what you played earlier is read from the game's own logs. It is in the <code>playlog.json</code> file, and Havi Hub stops writing it down if you turn off play time in Settings → Privacy.</li>
         <li>The list of the videos your mods exported, with the place where you saved them, to show them in Screenshots (<code>videos.json</code>).</li>
@@ -277,7 +259,7 @@
       <h2>Este site</h2>
       <ul>
         <li>Está hospedado no GitHub Pages. Como qualquer servidor web, o GitHub recebe seu endereço IP e os dados técnicos de cada visita; o que ele faz com isso está explicado na <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Declaração de privacidade do GitHub</a>.</li>
-        <li>Ao abrir a página principal, seu navegador consulta a API do GitHub (<code>api.github.com</code>) para mostrar a última versão e o tamanho de cada arquivo.</li>
+        <li>Ao abrir a página principal ou o Changelog, seu navegador consulta a API do GitHub (<code>api.github.com</code>) para mostrar as versões publicadas, as novidades e o tamanho de cada arquivo.</li>
         <li>As fontes, imagens e ícones são carregados deste mesmo site. Não há análises, pixels de rastreamento nem publicidade, e o site não guarda cookies.</li>
         <li>Se você mudar o idioma ou o estilo com os botões, sua escolha fica guardada no navegador só enquanto a aba estiver aberta.</li>
         <li>O formulário de doações do Ko-fi só carrega quando você clica em “Fazer uma doação”. A partir daí vale a <a href="https://more.ko-fi.com/privacy">política de privacidade do Ko-fi</a>, e o pagamento é processado pelo Ko-fi e seus provedores de pagamento: eu não recebo os dados do seu cartão nem da sua conta.</li>
@@ -288,7 +270,7 @@
       <h3>O que fica guardado no seu computador</h3>
       <ul>
         <li>Seus perfis (instâncias), com seus mundos, mods e capturas.</li>
-        <li>Suas contas do Minecraft. O login com a Microsoft é feito pelo motor do jogo, o Prism Launcher, com o aplicativo do Havi Hub registrado na Microsoft, e a sessão fica guardada na pasta de dados do Havi Hub.</li>
+        <li>Suas contas do Minecraft. O login com a Microsoft é feito pelo motor do jogo, o Prism Launcher, com o aplicativo do Havi Hub registrado na Microsoft, e a sessão fica guardada na pasta de dados do Havi Hub, criptografada enquanto você não joga, se o seu sistema permitir.</li>
         <li>Suas configurações do Havi Hub.</li>
         <li>Quando você jogou cada perfil: o nome dele, a versão do Minecraft e a hora em que o jogo abriu e fechou. É o que “Seu ano no Minecraft” usa, e o que foi jogado antes é lido dos logs do próprio jogo. Fica no arquivo <code>playlog.json</code>, e o Havi Hub deixa de anotar se você desativar o tempo de jogo em Configurações → Privacidade.</li>
         <li>A lista dos vídeos que seus mods exportaram, com o lugar onde você os salvou, para mostrá-los em Capturas (<code>videos.json</code>).</li>
@@ -364,7 +346,7 @@
         <a href="/changelog/">Changelog</a>
         <a href="https://github.com/havihub/HaviHub/blob/main/LICENSE"><span data-l="es">Licencia GPL-3.0</span><span data-l="en">GPL-3.0 license</span><span data-l="pt">Licença GPL-3.0</span></a>
       </div>
-      <div class="lang-menu"><button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-list"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5Z"/></g></svg><span data-l="es">Idioma</span><span data-l="en">Language</span><span data-l="pt">Idioma</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></svg></button><ul class="lang-list" id="lang-list" aria-label="Idioma" data-en-aria-label="Language" data-pt-aria-label="Idioma"><li><button type="button" data-lang-pick="es" lang="es" aria-pressed="true">Español</button></li><li><button type="button" data-lang-pick="en" lang="en" aria-pressed="false">English</button></li><li><button type="button" data-lang-pick="pt" lang="pt-BR" aria-pressed="false">Português</button></li></ul></div>
+      <div class="lang-menu"><button class="lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5Z"/></g></svg><span data-l="es">Idioma</span><span data-l="en">Language</span><span data-l="pt">Idioma</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m7 10 5 5 5-5"/></svg></button><ul class="lang-list" id="lang-list" aria-label="Idioma" data-en-aria-label="Language" data-pt-aria-label="Idioma"><li><button type="button" data-lang-pick="es" lang="es" aria-pressed="true">Español</button></li><li><button type="button" data-lang-pick="en" lang="en" aria-pressed="false">English</button></li><li><button type="button" data-lang-pick="pt" lang="pt-BR" aria-pressed="false">Português</button></li></ul></div>
     </div>
     <p class="legal">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
     <p class="legal"><span data-l="es">Havi Hub no está afiliado ni respaldado por el proyecto Prism Launcher, CurseForge (Overwolf) ni Modrinth. Sus nombres se usan solo para indicar de dónde viene cada contenido. Minecraft es una marca de Mojang AB.</span><span data-l="en">Havi Hub is not affiliated with or endorsed by the Prism Launcher project, CurseForge (Overwolf) or Modrinth. Their names are only used to show where content comes from. Minecraft is a trademark of Mojang AB.</span><span data-l="pt">O Havi Hub não é afiliado ao projeto Prism Launcher, ao CurseForge (Overwolf) nem ao Modrinth, nem endossado por eles. Os nomes são usados apenas para indicar de onde vem cada conteúdo. Minecraft é uma marca da Mojang AB.</span></p>

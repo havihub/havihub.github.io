@@ -462,74 +462,145 @@
     }
   }
 
-  if (get) {
-    // the list (200 even when empty) instead of /latest, which answers 404
-    // until the first release and leaves an error in the console
-    var answer = function (r) { release = r; renderRelease(); };
+  // The releases on GitHub, newest first, or false if it doesn't answer: the
+  // list (200 even when empty) instead of /latest, which answers 404 until the
+  // first release and leaves an error in the console.
+  function releases(done) {
     // (a network that neither answers nor refuses: not left waiting for it)
-    var late = setTimeout(function () { answer(false); }, 8000);
+    var late = setTimeout(function () { done(false); }, 8000);
     fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (r) {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      })
-      .then(function (list) { clearTimeout(late); answer(latest(list)); })
-      .catch(function () { clearTimeout(late); answer(false); });
+      .then(function (r) { return r.ok ? r.json() : false; })
+      .then(function (list) { return Array.isArray(list) ? list : false; })
+      .catch(function () { return false; })
+      .then(function (list) { clearTimeout(late); done(list); });
+  }
+
+  if (get) {
+    releases(function (list) {
+      release = list && latest(list);
+      renderRelease();
+    });
   }
 
   /* ------------------------------------------------------------ changelog */
   // /changelog/: every release on GitHub, newest first, with its notes. The
-  // notes are Markdown; only text, headings, lists, bold, code and https links
-  // are kept, everything else is shown as plain text.
+  // notes are Markdown; only text, headings, lists, tables, code, bold and
+  // https links are kept, everything else is shown as plain text.
   var relList = $("#releases");
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function link(url, text) { return '<a href="' + url + '" rel="noopener">' + text + "</a>"; }
   function inline(t) {
+    // (what is in `code` is set aside, so nothing in it is taken for Markdown)
+    var codes = [];
     return esc(t)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/`([^`]+)`/g, function (m, code) { return "\u0000" + (codes.push(code) - 1) + "\u0000"; })
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+      .replace(/!?\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|https:\/\/(?:(?!&(?:quot|lt|gt|#39);)[^\s<>\u0000])+/g, function (m, text, url) {
+        if (url) return link(url, text);
+        var bare = m.replace(/[.,;:!?)]+$/, "");
+        return link(bare, bare.slice(8)) + m.slice(bare.length);
+      })
+      .replace(/\u0000(\d+)\u0000/g, function (m, i) { return "<code>" + codes[i] + "</code>"; });
   }
-  function markdown(md) {
+  function cells(row, tag) {
+    return "<tr>" + row.trim().replace(/\\\|/g, "\u0001").replace(/^\||\|$/g, "").split("|").map(function (c) {
+      return "<" + tag + ">" + inline(c.trim().replace(/\u0001/g, "|")) + "</" + tag + ">";
+    }).join("") + "</tr>";
+  }
+  function markdown(lines) {
     var out = [], list = null, para = [];
-    var endPara = function () { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } };
-    var endList = function () { if (list) { out.push("<ul>" + list.join("") + "</ul>"); list = null; } };
-    String(md || "").replace(/\r/g, "").split("\n").forEach(function (line) {
-      var h = /^(#{1,6})\s+(.*)$/.exec(line), li = /^\s*[-*+]\s+(.*)$/.exec(line);
-      if (h) { endPara(); endList(); out.push("<h3>" + inline(h[2]) + "</h3>"); }
-      else if (li) { endPara(); (list = list || []).push("<li>" + inline(li[1]) + "</li>"); }
-      else if (!line.trim()) { endPara(); endList(); }
-      else { endList(); para.push(line.trim()); }
-    });
-    endPara(); endList();
+    // (a line break in the notes is one on GitHub's page too)
+    var end = function () {
+      if (para.length) out.push("<p>" + para.map(inline).join("<br>") + "</p>");
+      if (list) out.push("<" + list.tag + (list.start > 1 ? ' start="' + list.start + '"' : "") + "><li>" + list.items.map(inline).join("</li><li>") + "</li></" + list.tag + ">");
+      para = [];
+      list = null;
+    };
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i], rows = [];
+      var h = /^#{1,6}\s+(.*)$/.exec(line), li = /^\s*(?:[-*+]|(\d{1,9})[.)])\s+(.*)$/.exec(line);
+      if (/^\s*```/.test(line)) {
+        end();
+        while (++i < lines.length && !/^\s*```/.test(lines[i])) rows.push(lines[i]);
+        out.push('<pre tabindex="0"><code>' + esc(rows.join("\n")) + "</code></pre>");
+      } else if (/^\s*\|/.test(line) && /^[\s:|-]*-[\s:|-]*$/.test(lines[i + 1] || "")) {
+        end();
+        for (i += 2; i < lines.length && /^\s*\|/.test(lines[i]); i++) rows.push(cells(lines[i], "td"));
+        i--;
+        out.push("<table><thead>" + cells(line, "th") + "</thead><tbody>" + rows.join("") + "</tbody></table>");
+      } else if (h) {
+        end();
+        out.push("<h3>" + inline(h[1]) + "</h3>");
+      } else if (li) {
+        var tag = li[1] ? "ol" : "ul";
+        if (!list || list.tag !== tag) { end(); list = { tag: tag, start: Number(li[1]), items: [] }; }
+        list.items.push(li[2]);
+      } else if (!line.trim()) {
+        end();
+      } else if (list && /^\s{2}/.test(line)) {
+        list.items.push(list.items.pop() + " " + line.trim());
+      } else {
+        if (list) end();
+        para.push(line.trim());
+      }
+    }
+    end();
     return out.join("");
+  }
+
+  // Notes in the three languages are written as docs/releases/1.7.md of the
+  // app: Spanish first, then "## English" and "## Português", with a "---"
+  // between them. Only the page's language is shown, and then whatever comes
+  // after the last one, which is for everyone.
+  function notes(md) {
+    var parts = [{ lines: [] }];
+    String(md).replace(/[\r\u0000\u0001]/g, "").replace(/<!--[\s\S]*?-->/g, "").split("\n").forEach(function (line) {
+      var l = { "## English": "en", "## Português": "pt", "## Español": "es" }[line.trim()];
+      var last = parts[parts.length - 1];
+      if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) parts.push({ lines: [] });
+      else if (l && !last.lines.join("").trim()) last.lang = l;
+      else last.lines.push(line);
+    });
+    if (parts.some(function (p) { return p.lang; })) {
+      if (!parts[0].lang) parts[0].lang = "es";
+      // a language the notes aren't in gets the English ones, or the first
+      var of = function (l) { return parts.filter(function (p) { return p.lang === l; })[0]; };
+      ["es", "en", "pt"].forEach(function (l) {
+        if (!of(l)) parts.unshift({ lang: l, lines: (of("en") || parts[0]).lines });
+      });
+    }
+    return parts.map(function (p, i) {
+      var html = markdown(p.lines);
+      return p.lang ? '<div data-l="' + p.lang + '">' + html + "</div>" : (i ? "<hr>" : "") + html;
+    }).join("");
   }
   function relState(name) {
     relList.setAttribute("aria-busy", "false");
     $$(".rel-state", relList).forEach(function (el) { el.hidden = el.getAttribute("data-state") !== name; });
   }
   if (relList) {
-    fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=30", { headers: { Accept: "application/vnd.github+json" } })
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then(function (list) {
-        list = (list || []).filter(function (r) { return !r.draft; });
-        if (!list.length) return relState("none");
-        relState("");
-        var opts = { day: "numeric", month: "long", year: "numeric" };
-        list.forEach(function (r, i) {
-          var when = r.published_at ? new Date(r.published_at) : null;
-          var ver = esc(String(r.tag_name || r.name || "").replace(/^v/, ""));
-          var date = when ? '<span class="rel-date"><span data-l="es">' + esc(when.toLocaleDateString("es-CL", opts)) + '</span><span data-l="en">' + esc(when.toLocaleDateString("en-US", opts)) + '</span><span data-l="pt">' + esc(when.toLocaleDateString("pt-BR", opts)) + "</span></span>" : "";
-          var tag = r.prerelease ? '<span class="rel-tag">Pre-release</span>' : i === 0 ? '<span class="rel-tag"><span data-l="es">Última</span><span data-l="en">Latest</span><span data-l="pt">Última</span></span>' : "";
-          var link = /^https:\/\/github\.com\//.test(r.html_url || "") ? r.html_url : RELEASES;
-          var el = document.createElement("article");
-          el.className = "rel";
-          el.id = "v" + ver.replace(/[^\w.-]/g, "");
-          el.innerHTML = '<header class="rel-head"><h2><a href="' + esc(link) + '" rel="noopener">' + ver + "</a></h2>" + date + tag + "</header>" +
-            '<div class="rel-body">' + (r.body ? markdown(r.body) : '<p><span data-l="es">Esta versión no tiene notas.</span><span data-l="en">This release has no notes.</span><span data-l="pt">Esta versão não tem notas.</span></p>') + "</div>";
-          relList.appendChild(el);
-        });
-      })
-      .catch(function () { relState("error"); });
+    releases(function (list) {
+      if (!list) return relState("error");
+      list = list.filter(function (r) { return !r.draft; });
+      if (!list.length) return relState("none");
+      relState("");
+      var opts = { day: "numeric", month: "long", year: "numeric" };
+      // the one Havi Hub and the home page offer: a pre-release never is
+      var newest = list.filter(function (r) { return !r.prerelease; })[0];
+      list.forEach(function (r) {
+        var when = r.published_at ? new Date(r.published_at) : null;
+        var ver = esc(String(r.tag_name || r.name || "").replace(/^v/, ""));
+        var date = when ? '<span class="rel-date"><span data-l="es">' + esc(when.toLocaleDateString("es-CL", opts)) + '</span><span data-l="en">' + esc(when.toLocaleDateString("en-US", opts)) + '</span><span data-l="pt">' + esc(when.toLocaleDateString("pt-BR", opts)) + "</span></span>" : "";
+        var tag = r.prerelease ? '<span class="rel-tag"><span data-l="es">De prueba</span><span data-l="en">Pre-release</span><span data-l="pt">De teste</span></span>' : r === newest ? '<span class="rel-tag"><span data-l="es">Última</span><span data-l="en">Latest</span><span data-l="pt">Última</span></span>' : "";
+        var page = /^https:\/\/github\.com\//.test(r.html_url || "") ? r.html_url : RELEASES;
+        var el = document.createElement("article");
+        el.className = "rel";
+        el.id = "v" + ver.replace(/[^\w.-]/g, "");
+        el.innerHTML = '<header class="rel-head"><h2>' + link(esc(page), ver) + "</h2>" + date + tag + "</header>" +
+          '<div class="rel-body">' + (r.body && r.body.trim() ? notes(r.body) : '<p><span data-l="es">Esta versión no tiene notas.</span><span data-l="en">This release has no notes.</span><span data-l="pt">Esta versão não tem notas.</span></p>') + "</div>";
+        relList.appendChild(el);
+      });
+    });
   }
 
   /* ------------------------------------------------------------ Ko-fi */

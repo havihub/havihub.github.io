@@ -66,7 +66,7 @@ jobs:
             exit 0
           fi
           # one short line (55 characters at most), never a trailer
-          msg=$(git log -1 --format=%s "$GITHUB_SHA" | sed -E 's/[[:space:]]+$//' | cut -c1-55)
+          msg=$(git log -1 --format=%s "$GITHUB_SHA" | sed -E 's/[[:space:]]+$//' | LC_ALL=C.UTF-8 sed -E 's/^(.{55}).*$/\1/')
           git merge --squash "$GITHUB_SHA"
           if git diff --cached --quiet; then
             echo "Nothing new to merge"
