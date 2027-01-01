@@ -45,10 +45,11 @@ html[data-style="mr"] {
   --m-fd: #18c35f; --m-t2: #54e28f; --m-sd: #0e7137;
 }
 
-/* Every text is written in both languages; only the page's language shows.
+/* Every text is written in the three languages; only the page's language shows.
    The same goes for what differs between the two styles. */
-html[lang="es"] [data-l="en"],
-html[lang="en"] [data-l="es"],
+html[lang="es"] [data-l]:not([data-l="es"]),
+html[lang="en"] [data-l]:not([data-l="en"]),
+html[lang="pt"] [data-l]:not([data-l="pt"]),
 html[data-style="cf"] [data-s="mr"],
 html[data-style="mr"] [data-s="cf"] { display: none !important; }
 

@@ -12,13 +12,13 @@
 
   function $(sel, from) { return (from || document).querySelector(sel); }
   function $$(sel, from) { return Array.prototype.slice.call((from || document).querySelectorAll(sel)); }
-  function lang() { return root.lang === "en" ? "en" : "es"; }
+  function lang() { return /^(en|pt)$/.test(root.lang) ? root.lang : "es"; }
   function style() { return root.getAttribute("data-style") === "mr" ? "mr" : "cf"; }
 
   /* ------------------------------------------------------------ language and style */
-  // The page is written in both languages (data-l), and what differs between
+  // The page is written in three languages (data-l), and what differs between
   // the two styles is written for each (data-s); both are set in <head>.
-  // Attributes keep their English text in data-en-<attribute>.
+  // Attributes keep their text in data-en-<attribute> and data-pt-<attribute>.
   var ATTRS = ["alt", "aria-label", "title", "content"];
   var esTitle = document.title;
 
@@ -27,21 +27,21 @@
     ATTRS.forEach(function (attr) {
       $$("[data-en-" + attr + "]", scope).forEach(function (el) {
         if (!el.hasAttribute("data-es-" + attr)) el.setAttribute("data-es-" + attr, el.getAttribute(attr) || "");
-        el.setAttribute(attr, el.getAttribute("data-" + l + "-" + attr));
+        el.setAttribute(attr, el.getAttribute("data-" + l + "-" + attr) || el.getAttribute("data-en-" + attr));
       });
     });
   }
 
   // each screenshot in 4K, and in the size the page shows it in (-small)
-  function shot(name, s, l) { return "/assets/shots/" + (s || style()) + "/" + (l || lang()) + "/" + name + ".webp"; }
+  // (there are none in Portuguese yet: the English ones)
+  function shot(name, s, l) { l = l || lang(); return "/assets/shots/" + (s || style()) + "/" + (l === "pt" ? "en" : l) + "/" + name + ".webp"; }
   function small(name, s, l) { return shot(name + "-small", s, l); }
   // a screenshot with data-shot-style always shows that style (the comparison of both)
   function shotOf(img, s, l) { return small(img.getAttribute("data-shot"), img.getAttribute("data-shot-style") || s, l); }
 
   function applyView() {
     translate(document);
-    var enTitle = root.getAttribute("data-en-doc-title");
-    document.title = lang() === "en" && enTitle ? enTitle : esTitle;
+    document.title = (lang() !== "es" && root.getAttribute("data-" + lang() + "-doc-title")) || esTitle;
     $$("img[data-shot]").forEach(function (img) {
       var src = shotOf(img);
       if (img.getAttribute("src") !== src) img.setAttribute("src", src);
@@ -458,7 +458,7 @@
       var when = new Date(release.published_at);
       var opts = { day: "numeric", month: "long", year: "numeric" };
       $$("[data-date]").forEach(function (el) {
-        el.textContent = when.toLocaleDateString(el.getAttribute("data-date") === "en" ? "en-US" : "es-CL", opts);
+        el.textContent = when.toLocaleDateString({ en: "en-US", pt: "pt-BR" }[el.getAttribute("data-date")] || "es-CL", opts);
       });
     }
   }
@@ -519,14 +519,14 @@
         list.forEach(function (r, i) {
           var when = r.published_at ? new Date(r.published_at) : null;
           var ver = esc(String(r.tag_name || r.name || "").replace(/^v/, ""));
-          var date = when ? '<span class="rel-date"><span data-l="es">' + esc(when.toLocaleDateString("es-CL", opts)) + '</span><span data-l="en">' + esc(when.toLocaleDateString("en-US", opts)) + "</span></span>" : "";
-          var tag = r.prerelease ? '<span class="rel-tag">Pre-release</span>' : i === 0 ? '<span class="rel-tag"><span data-l="es">Última</span><span data-l="en">Latest</span></span>' : "";
+          var date = when ? '<span class="rel-date"><span data-l="es">' + esc(when.toLocaleDateString("es-CL", opts)) + '</span><span data-l="en">' + esc(when.toLocaleDateString("en-US", opts)) + '</span><span data-l="pt">' + esc(when.toLocaleDateString("pt-BR", opts)) + "</span></span>" : "";
+          var tag = r.prerelease ? '<span class="rel-tag">Pre-release</span>' : i === 0 ? '<span class="rel-tag"><span data-l="es">Última</span><span data-l="en">Latest</span><span data-l="pt">Última</span></span>' : "";
           var link = /^https:\/\/github\.com\//.test(r.html_url || "") ? r.html_url : RELEASES;
           var el = document.createElement("article");
           el.className = "rel";
           el.id = "v" + ver.replace(/[^\w.-]/g, "");
           el.innerHTML = '<header class="rel-head"><h2><a href="' + esc(link) + '" rel="noopener">' + ver + "</a></h2>" + date + tag + "</header>" +
-            '<div class="rel-body">' + (r.body ? markdown(r.body) : '<p><span data-l="es">Esta versión no tiene notas.</span><span data-l="en">This release has no notes.</span></p>') + "</div>";
+            '<div class="rel-body">' + (r.body ? markdown(r.body) : '<p><span data-l="es">Esta versión no tiene notas.</span><span data-l="en">This release has no notes.</span><span data-l="pt">Esta versão não tem notas.</span></p>') + "</div>";
           relList.appendChild(el);
         });
       })
@@ -545,6 +545,7 @@
       frame.src = "https://ko-fi.com/havikunn/?hidefeed=true&widget=true&embed=true";
       frame.title = "Donaciones para Havikun en Ko-fi";
       frame.setAttribute("data-en-title", "Donations to Havikun on Ko-fi");
+      frame.setAttribute("data-pt-title", "Doações para o Havikun no Ko-fi");
       jar.classList.add("open");
       jar.replaceChildren(frame);
       translate(jar);
