@@ -64,13 +64,13 @@
     <article data-l="es">
       <h1>Privacidad</h1>
       <p class="updated">Última actualización: 1 de enero de 2027.</p>
-      <p class="lead">Esta página explica qué datos usan el sitio havihub.github.io y la aplicación Havi Hub, y con qué servicios se conectan. Havi Hub es un proyecto personal y de código abierto que hago yo, Havikun.</p>
+      <p class="lead">Aquí está qué datos usan este sitio (havihub.github.io) y la aplicación Havi Hub, y con qué servicios se conectan. Havi Hub es un proyecto personal y de código abierto que hago yo, Havikun.</p>
 
       <h2>En resumen</h2>
       <ul>
         <li>Havi Hub no tiene servidores propios, no muestra anuncios y no envía estadísticas ni datos de uso.</li>
-        <li>Tus cuentas, perfiles y ajustes se guardan solo en tu computadora.</li>
-        <li>Para funcionar, la aplicación se conecta a servicios como Microsoft, Mojang, CurseForge, Modrinth y GitHub. Más abajo está la lista completa, con lo que hace en cada uno.</li>
+        <li>Tus cuentas, perfiles y ajustes se guardan solo en tu PC.</li>
+        <li>La aplicación se conecta a Microsoft, Mojang, CurseForge, Modrinth, GitHub y algunos servicios más. La lista completa está más abajo.</li>
         <li>Mis redes en la página de Inicio se cargan solo cuando abres una: antes de eso no se conectan. En Ajustes → Privacidad puedes hacer que se carguen solas, u ocultarlas.</li>
       </ul>
 
@@ -80,27 +80,27 @@
         <li>Al abrir la página principal o el Changelog, tu navegador consulta la API de GitHub (<code>api.github.com</code>) para mostrar las versiones publicadas, sus novedades y el tamaño de cada archivo.</li>
         <li>Las fuentes, imágenes e íconos se cargan desde este mismo sitio. No hay analíticas, píxeles de seguimiento ni publicidad, y el sitio no guarda cookies.</li>
         <li>Si cambias el idioma o el estilo con los botones, tu elección se guarda en tu navegador solo mientras la pestaña siga abierta.</li>
-        <li>El formulario de donaciones de Ko-fi se carga solo cuando presionas «Hacer una donación». Desde ese momento rige la <a href="https://more.ko-fi.com/privacy">política de privacidad de Ko-fi</a>, y el pago lo procesan Ko-fi y sus proveedores de pago: yo no recibo los datos de tu tarjeta ni de tu cuenta.</li>
+        <li>El formulario de donaciones de Ko-fi se carga solo cuando presionas "Hacer una donación". Desde ese momento rige la <a href="https://more.ko-fi.com/privacy">política de privacidad de Ko-fi</a>, y el pago lo procesan Ko-fi y sus proveedores de pago: yo no recibo los datos de tu tarjeta ni de tu cuenta.</li>
         <li>Los enlaces a mis redes y a otros sitios solo te llevan a ellos cuando haces clic.</li>
       </ul>
 
       <h2>La aplicación Havi Hub</h2>
-      <h3>Lo que se guarda en tu computadora</h3>
+      <h3>Lo que se guarda en tu PC</h3>
       <ul>
         <li>Tus perfiles (instancias), con sus mundos, mods y capturas.</li>
         <li>Tus cuentas de Minecraft. El inicio de sesión con Microsoft lo hace el motor de juego, Prism Launcher, con la aplicación de Havi Hub registrada en Microsoft, y la sesión queda guardada en la carpeta de datos de Havi Hub, cifrada mientras no juegas si tu sistema lo permite.</li>
         <li>Tus ajustes de Havi Hub.</li>
-        <li>Cuándo jugaste cada perfil: su nombre, la versión de Minecraft y la hora en que se abrió y se cerró el juego. Es lo que usa «Tu año en Minecraft», y lo que jugaste antes se lee de los logs del propio juego. Está en el archivo <code>playlog.json</code>, y Havi Hub deja de anotarlo si desactivas el tiempo de juego en Ajustes → Privacidad.</li>
+        <li>Cuándo jugaste cada perfil: su nombre, la versión de Minecraft y la hora en que se abrió y se cerró el juego. Es lo que usa "Tu año en Minecraft", y lo que jugaste antes se lee de los logs del propio juego. Está en el archivo <code>playlog.json</code>, y Havi Hub deja de anotarlo si desactivas el tiempo de juego en Ajustes → Privacidad.</li>
         <li>La lista de los videos que exportaron tus mods, con el lugar donde los guardaste, para mostrarlos en Capturas (<code>videos.json</code>).</li>
       </ul>
       <p>Todo queda en la carpeta de datos de Havi Hub: <code>%APPDATA%\havihub</code> en Windows y <code>~/.local/share/havihub</code> en Linux, donde los ajustes y esas dos listas van aparte, en <code>~/.config/havihub</code>. Puedes abrirla desde Ajustes → Launcher → Carpeta de datos de Havi Hub.</p>
 
       <h3>El aislamiento del juego</h3>
-      <p>El juego y sus mods se abren aislados del resto de tu computadora. Viene activado en todos los perfiles; se puede quitar en Ajustes → Privacidad (o solo a un perfil, en sus opciones), y antes de hacerlo Havi Hub te avisa de los riesgos. El aislamiento no envía nada a ningún lado ni cambia los servicios a los que se conecta el juego: solo limita lo que el juego puede ver en tu computadora.</p>
+      <p>El juego y sus mods se abren aislados del resto de tu PC. Viene activado en todos los perfiles; se puede quitar en Ajustes → Privacidad (o solo a un perfil, en sus opciones), y antes de hacerlo Havi Hub te avisa de los riesgos. El aislamiento no envía nada a ningún lado ni cambia los servicios a los que se conecta el juego: solo limita lo que el juego puede ver en tu PC.</p>
       <ul>
         <li>El juego puede leer y escribir en la carpeta de juego de su perfil, y leer el resto de su perfil, las bibliotecas y los recursos que comparten los perfiles, Java y, si lo permites, la carpeta Descargas y las carpetas que agregues. Si desactivas la conexión a internet, tampoco puede conectarse a nada.</li>
         <li>No ve tus cuentas guardadas, los ajustes de Havi Hub, los demás perfiles ni el resto de tus archivos. Como en cualquier launcher, sí recibe la sesión de la cuenta con la que juegas, porque la necesita para entrar a los servidores.</li>
-        <li>Cuando un mod pide guardar o abrir un archivo, el cuadro lo muestra Havi Hub o tu sistema, desde fuera del aislamiento. El mod no sabe qué carpetas tienes ni dónde lo guardaste: solo recibe el archivo que elijas abrir, en una copia de solo lectura que se borra al cerrar el juego. La última carpeta que elegiste queda recordada en tu computadora.</li>
+        <li>Cuando un mod pide guardar o abrir un archivo, el cuadro lo muestra Havi Hub o tu sistema, desde fuera del aislamiento. El mod no sabe qué carpetas tienes ni dónde lo guardaste: solo recibe el archivo que elijas abrir, en una copia de solo lectura que se borra al cerrar el juego. La última carpeta que elegiste queda recordada en tu PC.</li>
         <li>La lista de lo que el juego puede usar (y en Windows, la de los AppContainers creados) se guarda en la carpeta <code>sandbox</code>, dentro de la carpeta de datos de Havi Hub.</li>
         <li>En Linux, el aislamiento lo hace bubblewrap, que debe estar instalado en el sistema. En Windows, Havi Hub crea un AppContainer para cada perfil (<code>HaviHub.GameSandbox.…</code>, con su carpeta en <code>%LOCALAPPDATA%\Packages</code>), así un perfil no alcanza a los demás, y le da permiso sobre las carpetas que el juego puede usar. Si quitas una carpeta o apagas Descargas, el permiso se retira la próxima vez que abras un perfil. El juego también puede ver los nombres de las carpetas que llevan a las que usa (por ejemplo, las de tu carpeta de usuario), pero no lo que tienen dentro.</li>
       </ul>
@@ -118,10 +118,10 @@
           <tr><td>Servidores de Minecraft</td><td>Mostrar su estado y su ping, y entrar a jugar.</td><td>Cuando ves la lista de servidores o entras a uno.</td></tr>
           <tr><td>YouTube, Twitch y Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Mostrar mis redes en Inicio: mis últimos videos, si estoy en vivo y mis enlaces. Solo se descarga información pública de esos canales.</td><td>Cuando abres una de ellas, y de nuevo si pasaron más de 15 minutos. Si activas la carga automática, también poco después de abrir Havi Hub.</td></tr>
           <tr><td>X, Instagram y TikTok</td><td>Mostrar mis perfiles dentro de la aplicación.</td><td>Solo cuando los abres. Si activas la carga automática, también cuando pasas el mouse sobre ellos.</td></tr>
-          <tr><td>Eclipse Adoptium<span class="hosts">api.adoptium.net</span></td><td>Descargar la versión de Java que necesita un perfil.</td><td>Al abrir un perfil, si en tu computadora falta esa versión.</td></tr>
+          <tr><td>Eclipse Adoptium<span class="hosts">api.adoptium.net</span></td><td>Descargar la versión de Java que necesita un perfil.</td><td>Al abrir un perfil, si en tu PC falta esa versión.</td></tr>
           <tr><td>Fabric, Quilt, Forge, NeoForge, Legacy Fabric y Cleanroom<span class="hosts">meta.fabricmc.net, meta.quiltmc.org, maven.minecraftforge.net, maven.neoforged.net, meta.legacyfabric.net, download.cleanroommc.com</span></td><td>Descargar esos cargadores de mods.</td><td>Al crear o instalar un perfil que los usa, y al exportarlo para otros launchers.</td></tr>
-          <tr><td>Discord</td><td>Mostrar en tu perfil de Discord a qué juegas y pasar tus invitaciones. Havi Hub habla solo con la aplicación de Discord de tu computadora. Si entras a un servidor o abres tu mundo a LAN, Discord recibe también la dirección de esa partida (en LAN, las direcciones de tu computadora en tu red y en tus VPN), para dársela a los amigos que invites o aceptes.</td><td>Mientras Havi Hub esté abierto, si tienes Discord abierto; sin las invitaciones, solo mientras juegas. Se puede apagar por completo, o solo las invitaciones, en Ajustes → Privacidad.</td></tr>
-          <tr><td>Otras computadoras de tu red</td><td>Encontrar mundos abiertos a LAN, anunciar el tuyo también en Radmin VPN, Hamachi y ZeroTier, y pasar un perfil a otra computadora con un código.</td><td>Mientras juegas, cuando abres Servidores → En tu red y cuando compartes o recibes un perfil.</td></tr>
+          <tr><td>Discord</td><td>Mostrar en tu perfil de Discord a qué juegas y pasar tus invitaciones. Havi Hub habla solo con la aplicación de Discord de tu PC. Si entras a un servidor o abres tu mundo a LAN, Discord recibe también la dirección de esa partida (en LAN, las direcciones de tu PC en tu red y en tus VPN), para dársela a los amigos que invites o aceptes.</td><td>Mientras Havi Hub esté abierto, si tienes Discord abierto; sin las invitaciones, solo mientras juegas. Se puede apagar por completo, o solo las invitaciones, en Ajustes → Privacidad.</td></tr>
+          <tr><td>Otros PC de tu red</td><td>Encontrar mundos abiertos a LAN, anunciar el tuyo también en Radmin VPN, Hamachi y ZeroTier, y pasar un perfil a otro PC con un código.</td><td>Mientras juegas, cuando abres Servidores → En tu red y cuando compartes o recibes un perfil.</td></tr>
           <tr><td>mclo.gs<span class="hosts">api.mclo.gs</span></td><td>Compartir un log para pedir ayuda con un error.</td><td>Solo cuando presionas el botón para subirlo.</td></tr>
         </tbody>
       </table>
@@ -131,7 +131,7 @@
 
       <h3>Lo que Havi Hub no hace</h3>
       <ul>
-        <li>No envía estadísticas, informes de errores ni identificadores de tu equipo.</li>
+        <li>No envía estadísticas, informes de errores ni identificadores de tu PC.</li>
         <li>No muestra anuncios.</li>
         <li>No vende ni comparte tus datos: no tiene servidores donde recibirlos.</li>
       </ul>
@@ -148,20 +148,20 @@
       <p>Si cambia lo que hacen el sitio o la aplicación, actualizaré esta página y su fecha. Todas las versiones anteriores están en el <a href="https://github.com/havihub/havihub.github.io/commits/main/privacy/index.html">historial de GitHub</a>.</p>
 
       <h2>Contacto</h2>
-      <p>Si tienes dudas sobre esta página, abre un <a href="https://github.com/havihub/HaviHub/issues">issue en GitHub</a>.</p>
+      <p>Si algo no te queda claro, abre un <a href="https://github.com/havihub/HaviHub/issues">issue en GitHub</a>.</p>
     </article>
 
     <!-- ===================================================== English -->
     <article data-l="en">
       <h1>Privacy</h1>
       <p class="updated">Last updated: January 1, 2027.</p>
-      <p class="lead">This page explains what data the havihub.github.io website and the Havi Hub app use, and which services they connect to. Havi Hub is a personal, open-source project made by me, Havikun.</p>
+      <p class="lead">Here is what data this website (havihub.github.io) and the Havi Hub app use, and which services they connect to. Havi Hub is a personal, open-source project that I, Havikun, work on.</p>
 
       <h2>In short</h2>
       <ul>
         <li>Havi Hub has no servers of its own, shows no ads and sends no statistics or usage data.</li>
         <li>Your accounts, profiles and settings are only stored on your computer.</li>
-        <li>To work, the app connects to services such as Microsoft, Mojang, CurseForge, Modrinth and GitHub. The full list, with what it does on each one, is below.</li>
+        <li>The app connects to Microsoft, Mojang, CurseForge, Modrinth, GitHub and a few more services. The full list is below.</li>
         <li>My social media on the Home page loads only when you open a channel: nothing connects before that. In Settings → Privacy you can have it load on its own, or hide it.</li>
       </ul>
 
@@ -171,7 +171,7 @@
         <li>When you open the home page or the Changelog, your browser asks the GitHub API (<code>api.github.com</code>) for the published versions, what they bring and the size of each file.</li>
         <li>Fonts, images and icons are loaded from this same site. There are no analytics, tracking pixels or ads, and the site sets no cookies.</li>
         <li>If you change the language or the style with the buttons, your choice is kept in your browser only while the tab stays open.</li>
-        <li>The Ko-fi donation form only loads when you press “Make a donation”. From then on, <a href="https://more.ko-fi.com/privacy">Ko-fi's privacy policy</a> applies, and the payment is handled by Ko-fi and its payment providers: I never receive your card or account details.</li>
+        <li>The Ko-fi donation form only loads when you press "Make a donation". From then on, <a href="https://more.ko-fi.com/privacy">Ko-fi's privacy policy</a> applies, and the payment is handled by Ko-fi and its payment providers: I never receive your card or account details.</li>
         <li>Links to my social media and to other sites only take you there when you click them.</li>
       </ul>
 
@@ -181,7 +181,7 @@
         <li>Your profiles (instances), with their worlds, mods and screenshots.</li>
         <li>Your Minecraft accounts. Signing in with Microsoft is done by the game engine, Prism Launcher, with Havi Hub's app registered with Microsoft, and the session is kept in Havi Hub's data folder, encrypted while you aren't playing if your system allows it.</li>
         <li>Your Havi Hub settings.</li>
-        <li>When you played each profile: its name, the Minecraft version and the time the game opened and closed. “Your year in Minecraft” uses it, and what you played earlier is read from the game's own logs. It is in the <code>playlog.json</code> file, and Havi Hub stops writing it down if you turn off play time in Settings → Privacy.</li>
+        <li>When you played each profile: its name, the Minecraft version and the time the game opened and closed. "Your year in Minecraft" uses it, and what you played earlier is read from the game's own logs. It is in the <code>playlog.json</code> file, and Havi Hub stops writing it down if you turn off play time in Settings → Privacy.</li>
         <li>The list of the videos your mods exported, with the place where you saved them, to show them in Screenshots (<code>videos.json</code>).</li>
       </ul>
       <p>Everything is kept in Havi Hub's data folder: <code>%APPDATA%\havihub</code> on Windows and <code>~/.local/share/havihub</code> on Linux, where the settings and those two lists go separately, in <code>~/.config/havihub</code>. You can open it from Settings → Launcher → Havi Hub data folder.</p>
@@ -209,9 +209,9 @@
           <tr><td>Minecraft servers</td><td>Showing their status and ping, and joining them.</td><td>When you look at the server list or join a server.</td></tr>
           <tr><td>YouTube, Twitch and Linktree<span class="hosts">youtube.com, i.ytimg.com, gql.twitch.tv, static-cdn.jtvnw.net, linktr.ee</span></td><td>Showing my social media on the Home page: my latest videos, whether I'm live and my links. Only public information from those channels is downloaded.</td><td>When you open one of them, and again if more than 15 minutes have passed. If you turn on the automatic loading, also shortly after Havi Hub opens.</td></tr>
           <tr><td>X, Instagram and TikTok</td><td>Showing my profiles inside the app.</td><td>Only when you open them. If you turn on the automatic loading, also when you hover over them.</td></tr>
-          <tr><td>Eclipse Adoptium<span class="hosts">api.adoptium.net</span></td><td>Downloading the Java version a profile needs.</td><td>When you open a profile, if your computer doesn’t have that version.</td></tr>
+          <tr><td>Eclipse Adoptium<span class="hosts">api.adoptium.net</span></td><td>Downloading the Java version a profile needs.</td><td>When you open a profile, if your computer doesn't have that version.</td></tr>
           <tr><td>Fabric, Quilt, Forge, NeoForge, Legacy Fabric and Cleanroom<span class="hosts">meta.fabricmc.net, meta.quiltmc.org, maven.minecraftforge.net, maven.neoforged.net, meta.legacyfabric.net, download.cleanroommc.com</span></td><td>Downloading those mod loaders.</td><td>When you create or install a profile that uses them, and when you export it for other launchers.</td></tr>
-          <tr><td>Discord</td><td>Showing what you’re playing on your Discord profile and passing on your invites. Havi Hub only talks to the Discord app on your computer. If you join a server or open your world to LAN, Discord also gets that game’s address (on LAN, your computer’s addresses on your network and your VPNs), to give it to the friends you invite or accept.</td><td>While Havi Hub is open, if Discord is open; without the invites, only while you play. You can turn it off entirely, or only the invites, in Settings → Privacy.</td></tr>
+          <tr><td>Discord</td><td>Showing what you're playing on your Discord profile and passing on your invites. Havi Hub only talks to the Discord app on your computer. If you join a server or open your world to LAN, Discord also gets that game's address (on LAN, your computer's addresses on your network and your VPNs), to give it to the friends you invite or accept.</td><td>While Havi Hub is open, if Discord is open; without the invites, only while you play. You can turn it off entirely, or only the invites, in Settings → Privacy.</td></tr>
           <tr><td>Other computers on your network</td><td>Finding worlds open to LAN, announcing yours on Radmin VPN, Hamachi and ZeroTier too, and passing a profile to another computer with a code.</td><td>While you play, when you open Servers → On your network and when you share or receive a profile.</td></tr>
           <tr><td>mclo.gs<span class="hosts">api.mclo.gs</span></td><td>Sharing a log to ask for help with an error.</td><td>Only when you press the button to upload it.</td></tr>
         </tbody>
@@ -239,20 +239,20 @@
       <p>If what the website or the app does changes, I will update this page and its date. Every earlier version is in the <a href="https://github.com/havihub/havihub.github.io/commits/main/privacy/index.html">GitHub history</a>.</p>
 
       <h2>Contact</h2>
-      <p>If you have questions about this page, open an <a href="https://github.com/havihub/HaviHub/issues">issue on GitHub</a>.</p>
+      <p>If something isn't clear, open an <a href="https://github.com/havihub/HaviHub/issues">issue on GitHub</a>.</p>
     </article>
 
     <!-- ===================================================== Português -->
     <article data-l="pt">
       <h1>Privacidade</h1>
       <p class="updated">Última atualização: 1º de janeiro de 2027.</p>
-      <p class="lead">Esta página explica quais dados o site havihub.github.io e o aplicativo Havi Hub usam, e a quais serviços se conectam. O Havi Hub é um projeto pessoal e de código aberto feito por mim, Havikun.</p>
+      <p class="lead">Aqui estão os dados que este site (havihub.github.io) e o aplicativo Havi Hub usam, e os serviços a que se conectam. O Havi Hub é um projeto pessoal e de código aberto feito por mim, Havikun.</p>
 
       <h2>Em resumo</h2>
       <ul>
         <li>O Havi Hub não tem servidores próprios, não mostra anúncios e não envia estatísticas nem dados de uso.</li>
         <li>Suas contas, perfis e configurações ficam guardados só no seu computador.</li>
-        <li>Para funcionar, o aplicativo se conecta a serviços como Microsoft, Mojang, CurseForge, Modrinth e GitHub. Mais abaixo está a lista completa, com o que ele faz em cada um.</li>
+        <li>O aplicativo se conecta à Microsoft, à Mojang, ao CurseForge, ao Modrinth, ao GitHub e a mais alguns serviços. A lista completa está mais abaixo.</li>
         <li>Minhas redes na página Início só carregam quando você abre uma: antes disso, não se conectam. Em Configurações → Privacidade você pode fazer com que carreguem sozinhas, ou ocultá-las.</li>
       </ul>
 
@@ -262,7 +262,7 @@
         <li>Ao abrir a página principal ou o Changelog, seu navegador consulta a API do GitHub (<code>api.github.com</code>) para mostrar as versões publicadas, as novidades e o tamanho de cada arquivo.</li>
         <li>As fontes, imagens e ícones são carregados deste mesmo site. Não há análises, pixels de rastreamento nem publicidade, e o site não guarda cookies.</li>
         <li>Se você mudar o idioma ou o estilo com os botões, sua escolha fica guardada no navegador só enquanto a aba estiver aberta.</li>
-        <li>O formulário de doações do Ko-fi só carrega quando você clica em “Fazer uma doação”. A partir daí vale a <a href="https://more.ko-fi.com/privacy">política de privacidade do Ko-fi</a>, e o pagamento é processado pelo Ko-fi e seus provedores de pagamento: eu não recebo os dados do seu cartão nem da sua conta.</li>
+        <li>O formulário de doações do Ko-fi só carrega quando você clica em "Fazer uma doação". A partir daí vale a <a href="https://more.ko-fi.com/privacy">política de privacidade do Ko-fi</a>, e o pagamento é processado pelo Ko-fi e seus provedores de pagamento: eu não recebo os dados do seu cartão nem da sua conta.</li>
         <li>Os links para minhas redes e para outros sites só levam você até eles quando você clica.</li>
       </ul>
 
@@ -272,7 +272,7 @@
         <li>Seus perfis (instâncias), com seus mundos, mods e capturas.</li>
         <li>Suas contas do Minecraft. O login com a Microsoft é feito pelo motor do jogo, o Prism Launcher, com o aplicativo do Havi Hub registrado na Microsoft, e a sessão fica guardada na pasta de dados do Havi Hub, criptografada enquanto você não joga, se o seu sistema permitir.</li>
         <li>Suas configurações do Havi Hub.</li>
-        <li>Quando você jogou cada perfil: o nome dele, a versão do Minecraft e a hora em que o jogo abriu e fechou. É o que “Seu ano no Minecraft” usa, e o que foi jogado antes é lido dos logs do próprio jogo. Fica no arquivo <code>playlog.json</code>, e o Havi Hub deixa de anotar se você desativar o tempo de jogo em Configurações → Privacidade.</li>
+        <li>Quando você jogou cada perfil: o nome dele, a versão do Minecraft e a hora em que o jogo abriu e fechou. É o que "Seu ano no Minecraft" usa, e o que foi jogado antes é lido dos logs do próprio jogo. Fica no arquivo <code>playlog.json</code>, e o Havi Hub deixa de anotar se você desativar o tempo de jogo em Configurações → Privacidade.</li>
         <li>A lista dos vídeos que seus mods exportaram, com o lugar onde você os salvou, para mostrá-los em Capturas (<code>videos.json</code>).</li>
       </ul>
       <p>Tudo fica na pasta de dados do Havi Hub: <code>%APPDATA%\havihub</code> no Windows e <code>~/.local/share/havihub</code> no Linux, onde as configurações e essas duas listas ficam à parte, em <code>~/.config/havihub</code>. Você pode abri-la em Configurações → Launcher → Pasta de dados do Havi Hub.</p>
@@ -330,7 +330,7 @@
       <p>Se mudar o que o site ou o aplicativo fazem, vou atualizar esta página e sua data. Todas as versões anteriores estão no <a href="https://github.com/havihub/havihub.github.io/commits/main/privacy/index.html">histórico do GitHub</a>.</p>
 
       <h2>Contato</h2>
-      <p>Se você tiver dúvidas sobre esta página, abra uma <a href="https://github.com/havihub/HaviHub/issues">issue no GitHub</a>.</p>
+      <p>Se algo não ficar claro, abra uma <a href="https://github.com/havihub/HaviHub/issues">issue no GitHub</a>.</p>
     </article>
   </div>
 </main>

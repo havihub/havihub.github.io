@@ -86,7 +86,7 @@
       <ol>
         <li>Cada versión parte de un commit de la rama <code>main</code> del repositorio público, que queda marcado con su etiqueta, por ejemplo <code>v1.0.0</code>.</li>
         <li>GitHub Actions compila los archivos desde ese código, en máquinas de GitHub, y calcula la suma SHA-256 de cada uno.</li>
-        <li>El aprobador revisa y aprueba a mano cada solicitud de firma antes de que SignPath la firme.</li>
+        <li>Reviso y apruebo a mano cada solicitud de firma antes de que SignPath la firme.</li>
         <li>La versión se publica en <a href="https://github.com/havihub/HaviHub/releases">GitHub Releases</a>, con las sumas SHA-256 en <code>SHA256SUMS.txt</code>.</li>
       </ol>
 
@@ -99,7 +99,7 @@
       <p>Las cuentas con permiso para publicar versiones o aprobar firmas usan verificación en dos pasos.</p>
 
       <h2>Privacidad</h2>
-      <p>Havi Hub no envía estadísticas ni datos de uso. Las conexiones que hace para funcionar, y lo que guarda en tu computadora, están en la página de <a href="/privacy/">Privacidad</a>. La conexión que no hace falta para usar el launcher (las redes de Havikun en Inicio) no ocurre hasta que la persona abre una de ellas, o activa que se carguen solas en Ajustes → Privacidad, donde también se pueden ocultar.</p>
+      <p>Havi Hub no envía estadísticas ni datos de uso. Las conexiones que hace para funcionar, y lo que guarda en tu PC, están en la página de <a href="/privacy/">Privacidad</a>. Solo una no hace falta para usar el launcher: mis redes en Inicio. No se conectan hasta que abres una o activas que se carguen solas en Ajustes → Privacidad, donde también puedes ocultarlas.</p>
 
       <h2>Comprobar una descarga</h2>
       <p>Compara la suma SHA-256 del archivo que descargaste con la que aparece en <code>SHA256SUMS.txt</code>, en la página de esa versión:</p>
@@ -111,12 +111,12 @@ sha256sum HaviHub-1.0.0-linux-x86_64.AppImage</code></pre>
       <p>Cuando la firma esté activa, también podrás ver el certificado en Windows: clic derecho en el archivo → Propiedades → Firmas digitales.</p>
 
       <h2 id="desinstalar">Desinstalar</h2>
-      <p>Si no usaste el instalador de Windows, apaga antes «Tus amigos pueden pedir unirse» en Ajustes → Privacidad. Así se borra también el registro con el que Discord abre Havi Hub.</p>
+      <p>Si no usaste el instalador de Windows, apaga antes "Tus amigos pueden pedir unirse" en Ajustes → Privacidad. Así se borra también el registro con el que Discord abre Havi Hub.</p>
       <ul>
         <li><strong>Windows, con el instalador:</strong> en Configuración → Aplicaciones, busca Havi Hub y elige Desinstalar.</li>
-        <li><strong>Windows portable o ZIP:</strong> no se instalan, así que basta con borrar el archivo o la carpeta.</li>
+        <li><strong>Windows portable o ZIP:</strong> no se instalan. Borra el archivo o la carpeta.</li>
         <li><strong>Linux, paquete .deb:</strong> <code>sudo apt remove havihub</code></li>
-        <li><strong>Linux, AppImage:</strong> si activaste «Mostrar Havi Hub en mi menú de aplicaciones» en Ajustes, desactívalo primero y luego borra el archivo. Si usaste «Instalar para todos», borra también la copia que quedó en el sistema:</li>
+        <li><strong>Linux, AppImage:</strong> si activaste "Mostrar Havi Hub en mi menú de aplicaciones" en Ajustes, desactívalo primero y luego borra el archivo. Si usaste "Instalar para todos", borra también la copia que quedó en el sistema:</li>
       </ul>
 <pre tabindex="0"><code>sudo rm /opt/havihub/HaviHub.AppImage /usr/share/applications/havihub.desktop /usr/share/icons/hicolor/512x512/apps/havihub.png
 sudo rmdir /opt/havihub</code></pre>
@@ -152,7 +152,7 @@ sudo rmdir /opt/havihub</code></pre>
       <ol>
         <li>Every release starts from a commit on the <code>main</code> branch of the public repository, which is marked with its tag, such as <code>v1.0.0</code>.</li>
         <li>GitHub Actions builds the files from that code, on GitHub's machines, and computes the SHA-256 checksum of each one.</li>
-        <li>The approver reviews and manually approves every signing request before SignPath signs it.</li>
+        <li>I review and approve every signing request by hand before SignPath signs it.</li>
         <li>The release is published on <a href="https://github.com/havihub/HaviHub/releases">GitHub Releases</a>, with the SHA-256 checksums in <code>SHA256SUMS.txt</code>.</li>
       </ol>
 
@@ -165,7 +165,7 @@ sudo rmdir /opt/havihub</code></pre>
       <p>The accounts allowed to publish releases or approve signing requests use two-factor authentication.</p>
 
       <h2>Privacy</h2>
-      <p>Havi Hub sends no statistics or usage data. The connections it makes to work, and what it stores on your computer, are listed on the <a href="/privacy/">Privacy</a> page. The one connection the launcher does not need in order to work (Havikun's social media on the Home page) does not happen until the person opens one of the channels, or has them load on their own in Settings → Privacy, where they can also be hidden.</p>
+      <p>Havi Hub sends no statistics or usage data. The connections it makes to work, and what it stores on your computer, are listed on the <a href="/privacy/">Privacy</a> page. Only one isn't needed to use the launcher: my social media on the Home page. It doesn't connect until you open one of the channels or have them load on their own in Settings → Privacy, where you can also hide them.</p>
 
       <h2>Checking a download</h2>
       <p>Compare the SHA-256 checksum of the file you downloaded with the one in <code>SHA256SUMS.txt</code>, on that release's page:</p>
@@ -177,12 +177,12 @@ sha256sum HaviHub-1.0.0-linux-x86_64.AppImage</code></pre>
       <p>Once signing is active, you will also be able to see the certificate on Windows: right-click the file → Properties → Digital Signatures.</p>
 
       <h2 id="uninstall">Uninstalling</h2>
-      <p>If you didn't use the Windows installer, first turn off “Your friends can ask to join” in Settings → Privacy. That also deletes the entry Discord uses to open Havi Hub.</p>
+      <p>If you didn't use the Windows installer, first turn off "Your friends can ask to join" in Settings → Privacy. That also deletes the entry Discord uses to open Havi Hub.</p>
       <ul>
         <li><strong>Windows, installed with the installer:</strong> in Settings → Apps, find Havi Hub and choose Uninstall.</li>
-        <li><strong>Windows portable or ZIP:</strong> they are not installed, so deleting the file or the folder is enough.</li>
+        <li><strong>Windows portable or ZIP:</strong> they aren't installed. Delete the file or the folder.</li>
         <li><strong>Linux, .deb package:</strong> <code>sudo apt remove havihub</code></li>
-        <li><strong>Linux, AppImage:</strong> if you turned on “Show Havi Hub in my applications menu” in Settings, turn it off first and then delete the file. If you used “Install for everyone”, also delete the copy left on the system:</li>
+        <li><strong>Linux, AppImage:</strong> if you turned on "Show Havi Hub in my applications menu" in Settings, turn it off first and then delete the file. If you used "Install for everyone", also delete the copy left on the system:</li>
       </ul>
 <pre tabindex="0"><code>sudo rm /opt/havihub/HaviHub.AppImage /usr/share/applications/havihub.desktop /usr/share/icons/hicolor/512x512/apps/havihub.png
 sudo rmdir /opt/havihub</code></pre>
@@ -218,7 +218,7 @@ sudo rmdir /opt/havihub</code></pre>
       <ol>
         <li>Cada versão parte de um commit do branch <code>main</code> do repositório público, que fica marcado com sua tag, por exemplo <code>v1.0.0</code>.</li>
         <li>O GitHub Actions compila os arquivos a partir desse código, em máquinas do GitHub, e calcula a soma SHA-256 de cada um.</li>
-        <li>O aprovador revisa e aprova à mão cada pedido de assinatura antes que a SignPath assine.</li>
+        <li>Eu reviso e aprovo à mão cada pedido de assinatura antes que a SignPath assine.</li>
         <li>A versão é publicada no <a href="https://github.com/havihub/HaviHub/releases">GitHub Releases</a>, com as somas SHA-256 em <code>SHA256SUMS.txt</code>.</li>
       </ol>
 
@@ -231,7 +231,7 @@ sudo rmdir /opt/havihub</code></pre>
       <p>As contas com permissão para publicar versões ou aprovar assinaturas usam verificação em duas etapas.</p>
 
       <h2>Privacidade</h2>
-      <p>O Havi Hub não envia estatísticas nem dados de uso. As conexões que ele faz para funcionar, e o que guarda no seu computador, estão na página de <a href="/privacy/">Privacidade</a>. A única conexão que não é necessária para usar o launcher (as redes do Havikun no Início) não acontece até que a pessoa abra uma delas, ou ative o carregamento automático em Configurações → Privacidade, onde elas também podem ser ocultadas.</p>
+      <p>O Havi Hub não envia estatísticas nem dados de uso. As conexões que ele faz para funcionar, e o que guarda no seu computador, estão na página de <a href="/privacy/">Privacidade</a>. Só uma não é necessária para usar o launcher: minhas redes no Início. Elas não se conectam até você abrir uma ou ativar o carregamento automático em Configurações → Privacidade, onde também pode ocultá-las.</p>
 
       <h2>Conferir um download</h2>
       <p>Compare a soma SHA-256 do arquivo que você baixou com a que aparece em <code>SHA256SUMS.txt</code>, na página dessa versão:</p>
@@ -243,12 +243,12 @@ sha256sum HaviHub-1.0.0-linux-x86_64.AppImage</code></pre>
       <p>Quando a assinatura estiver ativa, você também poderá ver o certificado no Windows: clique com o botão direito no arquivo → Propriedades → Assinaturas Digitais.</p>
 
       <h2 id="remover">Desinstalar</h2>
-      <p>Se você não usou o instalador do Windows, antes desligue “Seus amigos podem pedir para entrar” em Configurações → Privacidade. Assim também é apagado o registro com que o Discord abre o Havi Hub.</p>
+      <p>Se você não usou o instalador do Windows, antes desligue "Seus amigos podem pedir para entrar" em Configurações → Privacidade. Assim também é apagado o registro com que o Discord abre o Havi Hub.</p>
       <ul>
         <li><strong>Windows, com o instalador:</strong> em Configurações → Aplicativos, procure Havi Hub e escolha Desinstalar.</li>
-        <li><strong>Windows portátil ou ZIP:</strong> eles não são instalados, então basta apagar o arquivo ou a pasta.</li>
+        <li><strong>Windows portátil ou ZIP:</strong> eles não são instalados. Apague o arquivo ou a pasta.</li>
         <li><strong>Linux, pacote .deb:</strong> <code>sudo apt remove havihub</code></li>
-        <li><strong>Linux, AppImage:</strong> se você ativou “Mostrar o Havi Hub no meu menu de aplicativos” em Configurações, desative primeiro e depois apague o arquivo. Se usou “Instalar para todos”, apague também a cópia que ficou no sistema:</li>
+        <li><strong>Linux, AppImage:</strong> se você ativou "Mostrar o Havi Hub no meu menu de aplicativos" em Configurações, desative primeiro e depois apague o arquivo. Se usou "Instalar para todos", apague também a cópia que ficou no sistema:</li>
       </ul>
 <pre tabindex="0"><code>sudo rm /opt/havihub/HaviHub.AppImage /usr/share/applications/havihub.desktop /usr/share/icons/hicolor/512x512/apps/havihub.png
 sudo rmdir /opt/havihub</code></pre>
