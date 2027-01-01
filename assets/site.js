@@ -33,12 +33,7 @@
   }
 
   // each screenshot in 4K, and in the size the page shows it in (-small)
-  // (two of them are not in Portuguese yet: the English ones)
-  function shot(name, s, l) {
-    l = l || lang();
-    if (l === "pt" && /^(servers|gallery)(-small)?$/.test(name)) l = "en";
-    return "/assets/shots/" + (s || style()) + "/" + l + "/" + name + ".webp";
-  }
+  function shot(name, s, l) { return "/assets/shots/" + (s || style()) + "/" + (l || lang()) + "/" + name + ".webp"; }
   function small(name, s, l) { return shot(name + "-small", s, l); }
   // a screenshot with data-shot-style always shows that style (the comparison of both)
   function shotOf(img, s, l) { return small(img.getAttribute("data-shot"), img.getAttribute("data-shot-style") || s, l); }
